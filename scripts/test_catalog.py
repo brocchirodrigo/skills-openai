@@ -14,6 +14,18 @@ class CatalogTest(unittest.TestCase):
                               ("Creative Production","partner"), ("","unknown")]:
             self.assertEqual(catalog.classification(author),label)
 
+    def test_flags(self):
+        self.assertEqual(catalog.lifecycle({}, "> **This repository is deprecated.**"), "legacy")
+        self.assertEqual(catalog.lifecycle({"status":"outdated"}), "outdated")
+        self.assertEqual(catalog.lifecycle({"deprecated":False}, "Avoid deprecated APIs."), "")
+        for entry in json.loads(Path(catalog.DATA).read_text()):
+            for loc in entry["loc"]:
+                if loc.get("flag"):
+                    self.assertTrue(loc["notice"].startswith("https://github.com/"))
+                if loc.get("evidence"):
+                    self.assertEqual(loc["kind"],"partner")
+                    self.assertIn("/commit/",loc["evidence"])
+
     def test_build(self):
         skills = json.loads(Path(catalog.DATA).read_text())
         report = json.loads(Path(catalog.REPORT).read_text())

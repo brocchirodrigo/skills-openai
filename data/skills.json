@@ -12629,13 +12629,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Figma",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/736f600bf6ecbc000c04f1d2710b990899f28903",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -16084,13 +16088,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Notion",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/e24f4cd1e50b86e2a930a494412ad7c05f9622d8",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -16173,13 +16181,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Notion",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/e24f4cd1e50b86e2a930a494412ad7c05f9622d8",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -16225,13 +16237,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Notion",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/e24f4cd1e50b86e2a930a494412ad7c05f9622d8",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -28595,7 +28611,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -28624,7 +28643,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -28655,7 +28677,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -28681,13 +28706,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Cloudflare",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/425ed2fc57d0f324158fad9d624502f84ad1239c",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -28738,7 +28767,7 @@
    "parent_path"
   ],
   "con": [],
-  "autoria": "unknown"
+  "autoria": "partner"
  },
  {
   "n": "define-goal",
@@ -28759,7 +28788,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -28782,13 +28814,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Figma",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/736f600bf6ecbc000c04f1d2710b990899f28903",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -28796,7 +28832,7 @@
   "sh": false,
   "dep": [],
   "con": [],
-  "autoria": "unknown"
+  "autoria": "partner"
  },
  {
   "n": "figma-code-connect-components",
@@ -28811,13 +28847,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Figma",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/736f600bf6ecbc000c04f1d2710b990899f28903",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -28829,7 +28869,7 @@
    "parent_path"
   ],
   "con": [],
-  "autoria": "unknown"
+  "autoria": "partner"
  },
  {
   "n": "figma-create-design-system-rules",
@@ -28844,13 +28884,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Figma",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/736f600bf6ecbc000c04f1d2710b990899f28903",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -28860,7 +28904,7 @@
   "sh": false,
   "dep": [],
   "con": [],
-  "autoria": "unknown"
+  "autoria": "partner"
  },
  {
   "n": "figma-create-new-file",
@@ -28875,13 +28919,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Figma",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/736f600bf6ecbc000c04f1d2710b990899f28903",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -28889,7 +28937,7 @@
   "sh": false,
   "dep": [],
   "con": [],
-  "autoria": "unknown"
+  "autoria": "partner"
  },
  {
   "n": "figma-generate-design",
@@ -28904,13 +28952,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Figma",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/736f600bf6ecbc000c04f1d2710b990899f28903",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -28920,7 +28972,7 @@
    "parent_path"
   ],
   "con": [],
-  "autoria": "unknown"
+  "autoria": "partner"
  },
  {
   "n": "figma-generate-library",
@@ -28935,13 +28987,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Figma",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/736f600bf6ecbc000c04f1d2710b990899f28903",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -28961,7 +29017,7 @@
    "parent_path"
   ],
   "con": [],
-  "autoria": "unknown"
+  "autoria": "partner"
  },
  {
   "n": "figma-implement-design",
@@ -28976,13 +29032,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Figma",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/736f600bf6ecbc000c04f1d2710b990899f28903",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -28992,7 +29052,7 @@
    "parent_path"
   ],
   "con": [],
-  "autoria": "unknown"
+  "autoria": "partner"
  },
  {
   "n": "gh-address-comments",
@@ -29013,7 +29073,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29044,7 +29107,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29075,7 +29141,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29113,7 +29182,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -29149,7 +29221,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29178,7 +29253,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29217,13 +29295,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Netlify",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/425ed2fc57d0f324158fad9d624502f84ad1239c",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -29233,7 +29315,7 @@
   "sh": true,
   "dep": [],
   "con": [],
-  "autoria": "unknown"
+  "autoria": "partner"
  },
  {
   "n": "notion-meeting-intelligence",
@@ -29248,13 +29330,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Notion",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/e24f4cd1e50b86e2a930a494412ad7c05f9622d8",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29262,7 +29348,7 @@
   "sh": false,
   "dep": [],
   "con": [],
-  "autoria": "unknown"
+  "autoria": "partner"
  },
  {
   "n": "openai-docs",
@@ -29283,7 +29369,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    },
    {
     "o": "openai",
@@ -29298,7 +29387,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29332,7 +29424,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -29370,7 +29465,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -29406,7 +29504,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -29433,13 +29534,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Render",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/425ed2fc57d0f324158fad9d624502f84ad1239c",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -29457,7 +29562,7 @@
    "parent_path"
   ],
   "con": [],
-  "autoria": "unknown"
+  "autoria": "partner"
  },
  {
   "n": "screenshot",
@@ -29478,7 +29583,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29511,7 +29619,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -29544,7 +29655,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -29581,7 +29695,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29610,7 +29727,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29639,7 +29759,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -29673,7 +29796,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -29701,13 +29827,17 @@
     "p": ".curated",
     "m": null,
     "mr": null,
-    "au": "",
+    "au": "Vercel",
     "co": false,
-    "kind": "unknown",
+    "kind": "partner",
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "Histórico de parceria",
+    "evidence": "https://github.com/openai/skills/commit/425ed2fc57d0f324158fad9d624502f84ad1239c",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29717,7 +29847,7 @@
   "sh": true,
   "dep": [],
   "con": [],
-  "autoria": "unknown"
+  "autoria": "partner"
  },
  {
   "n": "winui-app",
@@ -29738,7 +29868,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29769,7 +29902,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29798,7 +29934,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [
@@ -29834,7 +29973,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29865,7 +30007,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],
@@ -29898,7 +30043,10 @@
     "developer": "",
     "markets": [],
     "branch": "main",
-    "credit": ""
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
    }
   ],
   "pkg": [],

@@ -57,7 +57,11 @@ Estas regras foram decididas pelo dono do repositório. Não mude sem ele pedir.
 
 1. A coleta inclui os dois manifestos de openai/plugins, as pastas de plugins referenciadas em repositórios externos, os marketplaces adicionais e os pacotes diretos de [config/sources.json](config/sources.json). A coleção openai/skills é legada. Exemplos de teste, outras plataformas e materiais não distribuídos como skills ficam fora da varredura. O catálogo não representa toda a oferta privada ou personalizada do ChatGPT.
 2. Autoria segue, em ordem, o nome em SKILL.md, no marketplace e no manifesto do plugin. Endereço de e-mail, desenvolvedor, nome da pasta e proprietário do repositório não determinam o autor.
-3. As categorias são OpenAI, OpenAI + parceiro (declaração conjunta explícita), Parceiros (autores externos, equipes e comunidade) e Não identificada. Uma origem sem autor pode aproveitar a declaração de outra cópia idêntica. Declarações conflitantes ficam sem classificação. O autor informado pela fonte aparece no catálogo.
+3. As categorias são OpenAI, OpenAI + parceiro (declaração conjunta explícita), Parceiros (autores externos, equipes e comunidade) e Sem autor declarado. Uma origem sem autor pode aproveitar a declaração de outra cópia idêntica. Declarações conflitantes ficam sem classificação. O autor informado pela fonte aparece no catálogo.
+   Quando falta o autor, o histórico de publicação pode comprovar a origem de uma contribuição parceira. Registre a pasta e o commit em `partner_evidence`. Mostre a organização publicadora separadamente quando a autoria continuar sem declaração.
+
+   Use avisos explícitos de descontinuação e desatualização por origem. Não use idade, nome semelhante ou a simples ausência de atualização como prova. Mantenha o link para a evidência e dê preferência a fontes sem aviso quando houver várias cópias.
+
 4. Nome e descrição idênticos geram uma entrada com todas as origens. O relatório registra revisões, arquivos, plugins sem skills, quantidades por origem e totais deduplicados. Uma entrada pode pertencer a mais de um repositório.
 5. Antes de publicar uma nova fonte, confira o manifesto, a pasta de distribuição, o autor e as instruções de instalação. No GitHub, pesquise por arquivos marketplace.json em .agents/plugins e por SKILL.md na organização openai. A descoberta de repositórios ainda não cadastrados exige revisão manual.
 

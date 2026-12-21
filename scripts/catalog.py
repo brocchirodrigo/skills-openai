@@ -95,7 +95,7 @@ def frontmatter(path):
         return {}
     block = m.group(1)
     out = {}
-    for key in ("name","description","author"):
+    for key in ("name","description","author","deprecated","outdated","legacy","status"):
         match = re.search(r"(?m)^"+key+r":[ \t]*([^\n]*(?:\n(?:[ \t]+[^\n]*|(?=\n)))*)",block)
         if not match:
             continue
@@ -151,6 +151,17 @@ def skill_dirs(base, rel):
 
 # ---------- discovery ----------
 
+def lifecycle(meta, notice=""):
+    """Exige um aviso explícito sobre o item ou repositório, sem estimar pela idade."""
+    for field, label in (("outdated", "outdated"), ("deprecated", "legacy"), ("legacy", "legacy")):
+        if str(meta.get(field, "")).lower() == "true" or str(meta.get("status", "")).lower() == field:
+            return label
+    match = re.search(r"(?im)^\s*(?:[>#* ]*)this repository (?:is|has been) (?:now )?(deprecated|archived|outdated|no longer maintained)\b", notice)
+    if match:
+        return "outdated" if match[1].lower()=="outdated" else "legacy"
+    return ""
+
+
 def discover(cfg, do_fetch):
     seen, locs, audit = set(), {}, {}
     def register(slug, prefix, plugin, market=None, parent=None, meta=None, collection=False):
@@ -169,6 +180,7 @@ def discover(cfg, do_fetch):
             plugin = manifest.get("name") or plugin
         who = author_of(meta)[0] or author_of(manifest)[0]
         developer = manifest.get("interface", {}).get("developerName", "")
+        plugin_status = lifecycle(meta or {}) or lifecycle(manifest)
         author = re.sub(r"<[^>]+>", "", who).strip()
         if "@" in author:
             author = ""
@@ -196,7 +208,7 @@ def discover(cfg, do_fetch):
                 audit[key]["arquivos"] += 1
                 locs[identity] = dict(o=owner,r=repo,path=sd,p=plugin,m=market,mr=parent,
                     au=author,co=kind=="joint",kind=kind,developer=developer,markets=[market] if market else [],
-                    _base=base,_plugin_dir=prefix if not collection else sd)
+                    _base=base,_plugin_dir=prefix if not collection else sd, _plugin_status=plugin_status)
     for slug in cfg["marketplaces"]:
         base = fetch(slug, do_fetch, seen)
         if slug=="openai/skills":
@@ -330,6 +342,13 @@ def cmd_update(args):
     noise = set(cfg.get("package_noise", []))
     locs = discover(cfg, not args.no_fetch)
 
+    partners = {(e["repo"],path):e for e in cfg["partner_evidence"] for path in e["paths"]}
+    notices = {}
+    for repo in cfg["_refs"]:
+        readme = os.path.join(repo_dir(repo),"README.md")
+        if os.path.isfile(readme):
+            with open(readme,encoding="utf-8") as f:
+                notices[repo] = lifecycle({},f.read(4096))
     groups = collections.OrderedDict()
     for loc in sorted(locs, key=lambda l: (l["o"], l["r"], l["path"])):
         fm = frontmatter(os.path.join(loc["_base"], loc["path"], "SKILL.md"))
@@ -341,6 +360,16 @@ def cmd_update(args):
             loc["credit"] = "SKILL.md"
         else:
             loc["credit"] = "plugin" if loc["au"] else ""
+        slug = loc["o"]+"/"+loc["r"]
+        evidence = partners.get((slug, loc["path"]))
+        if evidence and not loc["au"]:
+            loc.update(au=evidence["partner"], kind="partner", credit="Histórico de parceria",
+                       evidence="https://github.com/"+slug+"/commit/"+evidence["commit"])
+        scope, flag = next(((k,v) for k,v in (("skill",lifecycle(fm)),("plugin",loc["_plugin_status"]),
+                           ("repo",notices.get(slug))) if v), ("",""))
+        if flag:
+            source = {"skill":loc["path"]+"/SKILL.md","plugin":os.path.normpath(loc["_plugin_dir"]+"/.codex-plugin/plugin.json"),"repo":"README.md"}[scope]
+            loc.update(flag=flag,scope=scope,notice="https://github.com/"+slug+"/blob/"+cfg["_refs"][slug]+"/"+source)
         name = str(fm.get("name") or os.path.basename(loc["path"])).strip()
         desc = " ".join(str(fm.get("description", "")).split())
         groups.setdefault((name, desc), []).append(loc)
@@ -392,6 +421,8 @@ def cmd_update(args):
     report = {
         "data": datetime.date.today().isoformat(),
         "total": len(out),
+        "avisos_por_origem":dict(collections.Counter(l["flag"] for l in locs if l.get("flag"))),
+        "somente_legado":sum(all(l.get("flag")=="legacy" for l in e["loc"]) for e in out),
         "autoria": dict(collections.Counter(e["autoria"] for e in out)),
         "revisoes":cfg["_refs"], "cobertura":cfg["_audit"],
         "arquivos_por_repositorio":dict(collections.Counter(l["o"]+"/"+l["r"] for l in locs)),

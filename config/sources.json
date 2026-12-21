@@ -44,5 +44,65 @@
     "openai/php2shell-checker": [
       "skills"
     ]
-  }
+  },
+  "partner_evidence": [
+    {
+      "repo": "openai/skills",
+      "commit": "736f600bf6ecbc000c04f1d2710b990899f28903",
+      "partner": "Figma",
+      "paths": [
+        "skills/.curated/figma",
+        "skills/.curated/figma-code-connect-components",
+        "skills/.curated/figma-create-design-system-rules",
+        "skills/.curated/figma-create-new-file",
+        "skills/.curated/figma-generate-design",
+        "skills/.curated/figma-generate-library",
+        "skills/.curated/figma-implement-design",
+        "skills/.curated/figma-use"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "e24f4cd1e50b86e2a930a494412ad7c05f9622d8",
+      "partner": "Notion",
+      "paths": [
+        "skills/.curated/notion-knowledge-capture",
+        "skills/.curated/notion-meeting-intelligence",
+        "skills/.curated/notion-research-documentation",
+        "skills/.curated/notion-spec-to-implementation"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "425ed2fc57d0f324158fad9d624502f84ad1239c",
+      "partner": "Cloudflare",
+      "paths": [
+        "skills/.curated/cloudflare-deploy"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "425ed2fc57d0f324158fad9d624502f84ad1239c",
+      "partner": "Netlify",
+      "paths": [
+        "skills/.curated/netlify-deploy"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "425ed2fc57d0f324158fad9d624502f84ad1239c",
+      "partner": "Render",
+      "paths": [
+        "skills/.curated/render-deploy"
+      ]
+    },
+    {
+      "repo": "openai/skills",
+      "commit": "425ed2fc57d0f324158fad9d624502f84ad1239c",
+      "partner": "Vercel",
+      "paths": [
+        "skills/.curated/vercel-deploy"
+      ]
+    }
+  ]
 }
