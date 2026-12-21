@@ -1,0 +1,22 @@
+{
+  "marketplaces": [
+    "openai/skills",
+    "openai/plugins"
+  ],
+  "third_party_dirs": [
+    "external_plugins",
+    "partner-built"
+  ],
+  "package_noise": [
+    "npx: uvx",
+    "uvx: create_issue",
+    "pip: server/vendor",
+    "npm: low",
+    "pip: container_id",
+    "pip: requires-python",
+    "npm: npm",
+    "npm: git",
+    "npm: clone",
+    "conda: conda-forge"
+  ]
+}

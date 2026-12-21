@@ -1,0 +1,15 @@
+{
+ "data": "2026-12-21",
+ "total": 248,
+ "nomes_distintos": 242,
+ "arquivos_skill": 266,
+ "por_repositorio": {
+  "openai/plugins": 208,
+  "openai/skills": 40
+ },
+ "novos": [],
+ "descricao_mudou": [],
+ "removidos": [],
+ "sem_resumo": [],
+ "sem_area": []
+}

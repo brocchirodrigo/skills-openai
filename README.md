@@ -1,0 +1,116 @@
+# Skills oficiais da OpenAI
+
+Catálogo pesquisável, em português, das skills para Codex e ChatGPT publicadas nos repositórios oficiais do GitHub.
+
+**Acesse:** https://brocchirodrigo.github.io/skills-openai/
+
+Cada skill aparece com um resumo em português, a área de uso, o link para a pasta no GitHub, o comando de instalação no Codex e o que ela instala ou executa (conectores, pacotes e scripts).
+
+> Projeto pessoal e independente, sem vínculo com a OpenAI. As skills, as descrições originais e os direitos sobre elas pertencem aos respectivos repositórios de origem.
+
+## O que tem no catálogo
+
+O levantamento de 21/12/2026 reuniu 266 arquivos em **248 skills** com 242 nomes distintos. Consulte [o relatório](data/report.json) para os números da última atualização.
+
+## Como usar a página
+
+1. **Busque** por nome, descrição, área, plugin ou conector.
+2. **Filtre** por área, repositório, autoria (só OpenAI ou OpenAI com parceiro), conectores e se a skill roda comandos no terminal.
+3. **Use no Codex.** Abra “Como instalar”. Para plugins, o botão copia o comando de terminal codex plugin add. Para skills individuais, copia uma instrução para o chat do Codex. No ChatGPT, consulte o diretório de plugins da sua conta. A disponibilidade varia por produto e plano.
+4. **Monte uma seleção:** marque várias skills com "Acrescentar seleção". A seleção fica salva no navegador e o botão "Copiar pedido para o Codex" gera um texto que pede ao Codex para baixar cada skill em `~/.agents/skills/<nome>/`, sem instalar conectores nem pacotes sem perguntar antes.
+5. **Confira antes de instalar:** cada skill tem os blocos "O que instala e executa", "Como instalar" e "Descrição original (inglês)".
+
+A página é um único arquivo HTML estático. Não chama nenhuma API, não usa rastreamento e só carrega a fonte do Google Fonts.
+
+## Quem entra no catálogo
+
+1. O catálogo inclui as pastas .curated e .system de openai/skills. A curadoria institucional não significa autoria exclusiva de cada arquivo.
+2. Nos plugins de openai/plugins, vale primeiro o autor do marketplace e depois o do manifesto .codex-plugin/plugin.json. O nome OpenAI ou um e-mail de autoria terminado em @openai.com identifica a organização. Entram parcerias declaradas. Projetos só de terceiros ficam de fora.
+3. Na falta de autor, vale o proprietário do marketplace oficial para plugins locais fora de pastas de terceiros. Plugins externos exigem autoria institucional explícita. Plugins locais com autoria declarada também entram fora do marketplace, sem comando de instalação.
+4. A busca usa a pasta distribuída de skills dos plugins e exclui exemplos de teste em fixtures. Nome e descrição idênticos formam uma só entrada, que mantém os links de todas as origens.
+5. Novas fontes oficiais devem ser declaradas em config/sources.json. O filtro de comandos considera scripts e blocos de terminal. Conectores incluem apps e servidores MCP declarados no plugin. A detecção é heurística e não garante a execução de um comando ou a necessidade de um conector.
+
+
+## Como atualizar
+
+Requisitos: Python 3.9 ou mais novo e git. Não há dependências externas.
+
+```bash
+python3 scripts/catalog.py update   # clona os repositórios em .cache/ e atualiza data/skills.json e data/report.json
+python3 scripts/catalog.py check    # lista skills novas, descrições alteradas e resumos ou áreas faltando
+python3 scripts/catalog.py build    # gera o index.html a partir de src/template.html e data/skills.json
+```
+
+Entre o `check` e o `build`, as pendências são resolvidas à mão em `data/skills.json`: escrever o resumo em português (`pt`), conferir a área (`a`) e apagar os campos `status` e `en_anterior` das entradas revisadas. O `build` falha enquanto houver skill sem resumo ou sem área.
+
+O `update` aceita `--no-fetch` para reaproveitar o que já está em `.cache/` sem baixar de novo.
+
+Depois do commit na branch `main`, o GitHub Pages republica a página em um ou dois minutos.
+
+O passo a passo completo, as regras de escrita dos resumos e a lista de áreas estão no [`AGENTS.md`](AGENTS.md).
+
+## Estrutura do repositório
+
+```
+.
+├── index.html            página publicada (gerada pelo build, não editar à mão)
+├── src/template.html     HTML, CSS e JavaScript da página
+├── data/
+│   ├── skills.json       base do catálogo, uma entrada por skill
+│   └── report.json       relatório da última atualização
+├── config/
+│   ├── sources.json      marketplaces lidos, pastas de terceiros e ruídos conhecidos
+│   └── areas.json        área padrão por plugin e por skill
+├── scripts/catalog.py    script de atualização (update, check, build)
+├── .github/              modelos de issue e de pull request
+├── CONTRIBUTING.md       guia de contribuição
+├── AGENTS.md             instruções de manutenção
+└── LICENSE               licença MIT
+```
+
+A pasta `.cache/`, criada pelo `update`, guarda os clones dos repositórios de origem e não vai para o git.
+
+### Campos de `data/skills.json`
+
+| Campo | Conteúdo | Origem |
+| --- | --- | --- |
+| `n` | nome da skill | script |
+| `pt` | resumo em português | à mão |
+| `en` | descrição original em inglês | script |
+| `a` | área | à mão ou `config/areas.json` |
+| `loc` | lugares onde a skill está (repositório, plugin, marketplace, autor, coautoria) | script |
+| `con` | conectores (servidores MCP) que o plugin adiciona | script |
+| `pkg` | pacotes citados nas instruções | script |
+| `cmd` | scripts que acompanham a skill | script |
+| `sh` | se as instruções trazem comandos de terminal | script |
+| `dep` | dependências de fora da pasta da skill | script |
+
+## Limitações
+
+1. Conectores são lidos por plugin: todas as skills de um plugin mostram a mesma lista, mesmo que cada uma use só parte dela.
+2. A detecção de pacotes e comandos é heurística e pode ter falsos positivos.
+3. Instalar só a pasta de uma skill pode não bastar quando ela depende de arquivos do plugin. O pedido gerado pela página orienta o Codex a instalar o plugin inteiro nesses casos.
+4. O script parte dos marketplaces listados em `config/sources.json`. Um marketplace oficial novo precisa ser acrescentado lá para entrar no catálogo.
+
+## Como contribuir
+
+Contribuições são bem-vindas. Encontrou uma skill faltando, um resumo errado ou um problema na página? [Abra uma issue](https://github.com/brocchirodrigo/skills-openai/issues/new/choose) escolhendo um dos modelos:
+
+1. Erro na página
+2. Skill faltando ou incluída por engano
+3. Correção de resumo ou área
+4. Sugestão de melhoria
+
+Para mandar um pull request, leia antes o [guia de contribuição](CONTRIBUTING.md). Ele explica como preparar o ambiente, as regras dos resumos e o checklist de cada tipo de mudança.
+
+Problemas no conteúdo de uma skill (instruções ou scripts com erro) devem ser relatados no repositório de origem dela.
+
+## Licença
+
+O código e os resumos em português deste repositório estão sob a [licença MIT](LICENSE).
+
+As skills, as descrições originais em inglês e os demais arquivos dos repositórios de origem seguem as licenças desses repositórios.
+
+## Autor
+
+Feito por [Rodrigo Brocchi](https://rodrigobrocchi.com.br).
