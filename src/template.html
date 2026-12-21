@@ -122,8 +122,8 @@ footer a,.lede a{color:var(--accent)}
     <select id="area" aria-label="Filtrar por área"><option value="">Todas as áreas</option></select>
     <select id="repo" aria-label="Filtrar por repositório"><option value="">Todos os repositórios</option></select>
     <select id="autor" aria-label="Filtrar por autoria"><option value="">Toda autoria</option></select>
-    <select id="pkg" aria-label="Filtrar por conectores de terceiros"><option value="">Conectores: todas</option><option value="s">Instala conectores</option><option value="n">Sem conectores</option></select>
-    <select id="cmd" aria-label="Filtrar por execução de comandos"><option value="">Comandos: todas</option><option value="s">Roda comandos ou scripts</option><option value="n">Não roda comandos</option></select>
+    <select id="pkg" aria-label="Filtrar por conectores de terceiros"><option value="">Conectores: todas</option></select>
+    <select id="cmd" aria-label="Filtrar por execução de comandos"><option value="">Comandos: todas</option></select>
   </div>
   <div class="count" id="count" aria-live="polite"></div>
 </div></div>
@@ -140,13 +140,21 @@ const REPO_LABEL = {}; DATA.forEach(d=>d.loc.forEach(l=>REPO_LABEL[l.r]=l.o+"/"+
 const $ = s => document.querySelector(s);
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 DATA.forEach(d => { d._s = norm([d.n,d.pt,d.en,d.a,...d.loc.map(l=>[l.o,l.r,l.p,l.au,l.developer,l.markets.join(" ")].join(" "))].join(" ")); d._r = new Set(d.loc.map(l=>l.r));  d._k = d.con.length>0; d._s += " " + norm(d.con.map(x=>x.k).join(" ")); d._c = d.cmd.length>0 || d.sh; });
-{ const nk = DATA.filter(d=>d._k).length, nc = DATA.filter(d=>d._c).length;
-  $("#pkg").options[1].text = `Com conectores (${nk})`; $("#pkg").options[2].text = `Sem conectores (${DATA.length-nk})`;
-  $("#cmd").options[1].text = `Com comandos (${nc})`; $("#cmd").options[2].text = `Sem indícios (${DATA.length-nc})`; }
+function addFilterOption(selector, value, label, total){
+  if (total > 0) $(selector).add(new Option(label+" ("+total+")",value));
+}
+for(const [selector, field, yes, no] of [
+  ["#pkg","_k","Com conectores","Sem conectores"],
+  ["#cmd","_c","Com comandos","Sem indícios"]
+]){
+  const total=DATA.filter(d=>d[field]).length;
+  addFilterOption(selector,"s",yes,total);
+  addFilterOption(selector,"n",no,DATA.length-total);
+}
 const labels={openai:"OpenAI",joint:"OpenAI + parceiro",partner:"Parceiros",unknown:"Não identificada"};
 for(const [k,label] of Object.entries(labels)){
   const total=DATA.filter(d=>d.autoria===k).length;
-  $("#autor").add(new Option(label+" ("+total+")",k));
+  addFilterOption("#autor",k,label,total);
 }
 function credit(d){
   const authors=[...new Set(d.loc.map(l=>l.au).filter(Boolean))];
@@ -154,8 +162,8 @@ function credit(d){
 }
 const areas = [...new Set(DATA.map(d=>d.a))].sort((a,b)=>a.localeCompare(b,"pt"));
 const byArea = a => DATA.filter(d=>d.a===a).length;
-areas.forEach(a => $("#area").insertAdjacentHTML("beforeend", `<option value="${a}">${a} (${byArea(a)})</option>`));
-Object.entries(REPO_LABEL).forEach(([k,v]) => { const n = DATA.filter(d=>d._r.has(k)).length; $("#repo").insertAdjacentHTML("beforeend", `<option value="${k}">${v} (${n})</option>`); });
+areas.forEach(a => addFilterOption("#area",a,a,byArea(a)));
+Object.entries(REPO_LABEL).forEach(([k,v]) => addFilterOption("#repo",k,v,DATA.filter(d=>d._r.has(k)).length));
 const names = new Set(DATA.map(d=>d.n)).size;
 $("#stats").innerHTML = [[DATA.length,"skills"],[names,"nomes diferentes"],[areas.length,"áreas"],[Object.keys(REPO_LABEL).length,"repositórios"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

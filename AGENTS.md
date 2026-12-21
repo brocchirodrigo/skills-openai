@@ -98,7 +98,7 @@ Ao mexer em `src/template.html`, mantenha tudo isto funcionando:
 
 1. Cabeçalho de largura total com o título, a linha "Por Rodrigo Brocchi", o texto de apresentação e os contadores (skills, nomes diferentes, áreas, repositórios).
 2. Busca por nome, descrição, área, plugin e nome de conector.
-3. Filtros de área, repositório, autoria, conectores ("Com conectores" e "Sem conectores") e comandos ("Roda comandos" e "Não roda comandos"), com a quantidade em cada opção.
+3. Filtros de área, repositório, autoria, conectores ("Com conectores" e "Sem conectores") e comandos ("Roda comandos" e "Não roda comandos"), com a quantidade em cada opção. Exiba somente opções com pelo menos uma skill no catálogo.
 4. Linha de contagem que mostra os filtros ativos e o botão "Limpar filtros".
 5. A página sempre abre sem filtros. Filtros não são guardados no navegador.
 6. Em cada skill:
