@@ -105,6 +105,8 @@ footer a,.lede a{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media(min-width:641px) and (max-width:1080px){.controls{grid-template-columns:repeat(6,minmax(0,1fr))}.controls select{grid-column:span 2}}
 .install .row{margin:6px 0 14px}.install .row pre{white-space:pre-wrap;overflow-wrap:anywhere}.tag,.body p{overflow-wrap:anywhere}.body{min-width:0}.controls select{width:100%}
+@media(min-width:641px){.controls input{grid-column:span 4}.controls #usage{grid-column:span 2}}
+@media(max-width:640px){.controls input{grid-column:span 1}.controls input,.controls select{font-size:13px;padding-inline:7px}}
 </style>
 </head>
 <body>
@@ -112,13 +114,14 @@ footer a,.lede a{color:var(--accent)}
   <div class="eyebrow">Catálogo · github.com/openai</div>
   <h1>Skills para <span class="grad">Codex e ChatGPT</span></h1>
   <p class="byline">Por Rodrigo Brocchi</p>
-  <p class="lede">Explore skills da OpenAI e de parceiros nos catálogos públicos do Codex. Filtre pela autoria declarada e veja o que cada plugin inclui. Use “Copiar para o chat” no Codex desktop ou no ChatGPT. Os comandos de terminal aparecem separadamente. A disponibilidade depende da conta e do ambiente.</p>
+  <p class="lede">Explore skills da OpenAI e de parceiros nos catálogos públicos do Codex. Filtre por finalidade e autoria declarada e veja o que cada plugin inclui. Use “Copiar para o chat” no Codex desktop ou no ChatGPT. Os comandos de terminal aparecem separadamente. A disponibilidade depende da conta e do ambiente.</p>
   <div class="stats" id="stats"></div>
   <div class="selection" id="selection" aria-live="polite"></div>
 </div></header>
 <div class="bar"><div class="wrap">
   <div class="controls">
-    <input id="q" type="search" placeholder="Buscar por nome ou descrição" aria-label="Buscar skills">
+    <input id="q" type="search" placeholder="Buscar skills" aria-label="Buscar skills">
+    <select id="usage" aria-label="Filtrar por finalidade"><option value="">Todas as finalidades</option></select>
     <select id="area" aria-label="Filtrar por área"><option value="">Todas as áreas</option></select>
     <select id="repo" aria-label="Filtrar por repositório"><option value="">Todos os repositórios</option></select>
     <select id="autor" aria-label="Filtrar por autoria"><option value="">Toda autoria</option></select>
@@ -157,6 +160,15 @@ for(const [k,label] of Object.entries(labels)){
   const total=DATA.filter(d=>d.autoria===k).length;
   addFilterOption("#autor",k,label,total);
 }
+const purposes={general:"Uso geral",example:"Exemplos",maintenance:"Manutenção de projetos"};
+function purpose(l){
+  if(["Exemplo","Exemplo do SDK"].includes(l.p))return "example";
+  if(["Manutenção",".agents"].includes(l.p))return "maintenance";
+  return "general";
+}
+for(const [key,label] of Object.entries(purposes)){
+  addFilterOption("#usage",key,label,DATA.filter(d=>d.loc.some(l=>purpose(l)===key)).length);
+}
 const states={legacy:"Só legado",mixed:"Legado e outra origem",outdated:"Desatualizada",regular:"Sem aviso"};
 function situation(d){
   if(d.loc.some(l=>l.flag==="outdated"))return "outdated";
@@ -180,17 +192,19 @@ $("#stats").innerHTML = [[DATA.length,"skills"],[names,"nomes diferentes"],[area
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function locHTML(l){
   const url = `https://github.com/${l.o}/${l.r}/tree/${l.branch}/${l.path}`;
-  const label = REPO_LABEL[l.r]+" › "+l.p;
+  const label = REPO_LABEL[l.r]+" › "+(l.p===".agents"?"Manutenção":l.p);
   const flagText = l.flag==="legacy" ? "Legado" : "Desatualizada";
   const badge = l.flag ? `<a href="${esc(l.notice)}" target="_blank" rel="noopener" class="flag ${l.flag}" title="Ver aviso em ${esc(label)}">${flagText} · ${esc(l.o+"/"+l.r)}</a>` : "";
   return `<a class="loc" href="${url}" target="_blank" rel="noopener" title="${esc(label+' · '+(l.au||'Sem autor declarado'))}">${esc(label)}</a>`+badge;
 }
 function preferred(d){
-  const matching=d.loc.filter(l=>!$("#repo").value||l.r===$("#repo").value);
+  const candidates=d.loc.filter(l=>(!$("#repo").value||l.r===$("#repo").value)&&(!$("#usage").value||purpose(l)===$("#usage").value));
+  const matching=candidates.length?candidates:d.loc;
   const pool=matching.some(l=>!l.flag)?matching.filter(l=>!l.flag):matching;
   return pool.find(l=>l.markets.includes("openai-curated"))||pool.find(l=>l.m)||pool.find(l=>l.p===".system")||pool[0]||d.loc[0];
 }
 function chatRequest(d,l){
+  if(purpose(l)!=="general")return "Analise a skill "+d.n+" do projeto "+l.o+"/"+l.r+" e explique seu objetivo e dependências. Verifique se faz sentido usá-la neste ambiente antes de sugerir uma adaptação. Não instale nada. Fonte: "+ghUrl(l);
   let target=l.m?" do plugin "+l.p:"";
   return "Quero usar a skill "+d.n+target+". Confira se ela está disponível nesta conversa. Se estiver, explique como começar e pergunte qual tarefa desejo realizar. Caso contrário, indique como localizar ou instalar a skill no meu ambiente. Não instale nem conecte serviços sem minha autorização. Fonte: "+ghUrl(l);
 }
@@ -201,6 +215,8 @@ function how(d){
   if(l.flag==="legacy") info="Esta origem está marcada como legada. Confira primeiro a disponibilidade no Codex. O ChatGPT não instala automaticamente skills locais do Codex.";
   if(l.m && !l.m.startsWith("openai-")) info="No Codex desktop, use Adicionar marketplace com a origem "+l.mr+". Para usar o terminal, adicione o marketplace uma vez antes de instalar o plugin. A presença neste repositório não garante a publicação no diretório do ChatGPT.";
   if(l.m==="openai-api-curated") info="Esta origem consta no marketplace de acesso por API. A disponibilidade no ChatGPT ou no Codex com login ChatGPT não é garantida.";
+  if(purpose(l)==="example") info="Este exemplo pertence ao projeto "+l.r+". Confira os arquivos de apoio antes de adaptar a skill. A distribuição no ChatGPT não está confirmada.";
+  if(purpose(l)==="maintenance") info="Esta skill foi escrita para manutenção de "+l.r+". Pode depender da estrutura, dos testes e das ferramentas desse projeto.";
   if(l.flag==="outdated") info="A fonte sinalizou esta versão como desatualizada. Verifique se existe uma substituição antes de instalar.";
   const block=(label,text,id)=>`<p><strong>${esc(label)}</strong></p><div class="row"><pre class="${id}">${esc(text)}</pre><button class="btn" type="button" data-act="copy">Copiar</button></div>`;
   let out=block("ChatGPT ou Codex desktop",chatRequest(d,l),"chat");
@@ -227,7 +243,7 @@ function copyText(btn, text, pre){
 }
 const SEL_KEY = "selecao-skills-openai";
 const NAME_COUNT = {}; DATA.forEach(d => { NAME_COUNT[d.n] = (NAME_COUNT[d.n]||0) + 1; });
-DATA.forEach(d => { d._id = d.n + "|" + d.loc[0].r + "/" + d.loc[0].path; d._label = NAME_COUNT[d.n] > 1 ? `${d.n} (${d.loc[0].p==="-" ? d.loc[0].r : d.loc[0].p.split("/").pop()})` : d.n; });
+DATA.forEach(d => { d._id = d.n + "|" + d.loc[0].r + "/" + d.loc[0].path; d._label = NAME_COUNT[d.n] > 1 ? `${d.n} (${d.loc[0].r+" / "+d.loc[0].p})` : d.n; });
 const BY_ID = Object.fromEntries(DATA.map(d => [d._id, d]));
 let SEL = new Set();
 let ONLY_SEL = false;
@@ -237,7 +253,10 @@ try { const raw = JSON.parse(localStorage.getItem(SEL_KEY) || "[]"); if(Array.is
 } } catch(e){}
 function saveSel(){ try { localStorage.setItem(SEL_KEY, JSON.stringify([...SEL])); } catch(e){} }
 function selText(){ return [...SEL].map(id => BY_ID[id]._label).join(", "); }
-function folderName(d){ const dupSel = [...SEL].filter(id => BY_ID[id].n === d.n).length > 1; return dupSel ? `${d.n}-${(d.loc[0].p==="-" ? d.loc[0].r : d.loc[0].p.split("/").pop())}` : d.n; }
+function folderName(d){
+ const dup=[...SEL].filter(id=>BY_ID[id].n===d.n).length>1;
+ return dup ? d.n+"-"+preferred(d).r+"-"+preferred(d).p.replace(/[^a-z0-9_-]/gi,"-") : d.n;
+}
 function buildPrompt(){
   const items = [...SEL].map(id => BY_ID[id]);
   const lines = [];
@@ -259,6 +278,7 @@ function buildPrompt(){
     lines.push(`${i+1}. ${d.n}`);
     lines.push(`   Repositório: https://github.com/${l.o}/${l.r}`);
     lines.push(`   Pasta no repositório: ${l.path}`);
+    if(purpose(l)!=="general"){lines.push("   Apenas para consulta. Explique as dependências do projeto e não instale esta cópia.");return;}
     if(l.p===".system"){lines.push("   Recurso de sistema. Confira se está disponível e não reinstale.");return;}
     lines.push(`   Pasta de destino: ~/.agents/skills/${folderName(d)}/`);
     if (!l.m) lines.push("   Sem marketplace. Verifique a compatibilidade antes de instalar.");
@@ -295,7 +315,7 @@ document.addEventListener("click", ev => {
     saveSel(); if (!SEL.size) ONLY_SEL = false; if (ONLY_SEL || !SEL.size) render(); else syncSelButtons(id); renderSel(); return;
   }
   if (t.dataset.act==="sel-only"){
-    if (!ONLY_SEL){ ["#q","#area","#repo","#autor","#state","#pkg","#cmd"].forEach(s => { $(s).value = ""; }); ONLY_SEL = true; }
+    if (!ONLY_SEL){ ["#q","#usage","#area","#repo","#autor","#state","#pkg","#cmd"].forEach(s => { $(s).value = ""; }); ONLY_SEL = true; }
     else ONLY_SEL = false;
     render(); renderSel();
     const bar = document.querySelector(".bar"); if (bar && bar.getBoundingClientRect().top > 0) bar.scrollIntoView({block:"start"});
@@ -331,12 +351,13 @@ document.addEventListener("click", ev => {
   }
 });
 function render(){
-  const q = norm($("#q").value.trim()), a = $("#area").value, r = $("#repo").value, au = $("#autor").value, st = $("#state").value, pk = $("#pkg").value, cm = $("#cmd").value;
+  const q = norm($("#q").value.trim()), u = $("#usage").value, a = $("#area").value, r = $("#repo").value, au = $("#autor").value, st = $("#state").value, pk = $("#pkg").value, cm = $("#cmd").value;
   const terms = q.split(/\s+/).filter(Boolean);
-  const hits = DATA.filter(d => (!a||d.a===a) && (!r||d._r.has(r)) && (!au||d.autoria===au) && (!st||situation(d)===st) && (!pk||(pk==="s")===d._k) && (!cm||(cm==="s")===d._c) && (!ONLY_SEL||SEL.has(d._id)) && terms.every(t=>d._s.includes(t)));
-  const filtered = q||a||r||au||st||pk||cm||ONLY_SEL;
+  const hits = DATA.filter(d => (!a||d.a===a) && d.loc.some(l=>(!r||l.r===r)&&(!u||purpose(l)===u)) && (!au||d.autoria===au) && (!st||situation(d)===st) && (!pk||(pk==="s")===d._k) && (!cm||(cm==="s")===d._c) && (!ONLY_SEL||SEL.has(d._id)) && terms.every(t=>d._s.includes(t)));
+  const filtered = q||u||a||r||au||st||pk||cm||ONLY_SEL;
   const active = [];
   if (q) active.push(`busca "${esc($("#q").value.trim())}"`);
+  if (u) active.push(purposes[u]);
   if (a) active.push(`área ${esc(a)}`);
   if (r) active.push(`repositório ${esc(REPO_LABEL[r])}`);
   if (st) active.push(states[st]);
@@ -345,7 +366,7 @@ function render(){
   if (cm) active.push(cm==="s" ? "roda comandos" : "sem comandos");
   if (ONLY_SEL) active.push("só selecionadas");
   $("#count").innerHTML = `${hits.length} de ${DATA.length} skills` + (filtered ? ` · filtros: ${active.join(" · ")}<button type="button" id="clear">Limpar filtros</button>` : "");
-  if (filtered) $("#clear").onclick = () => { $("#q").value=""; $("#area").value=""; $("#repo").value=""; $("#autor").value=""; $("#state").value=""; $("#pkg").value=""; $("#cmd").value=""; ONLY_SEL = false; save(); render(); renderSel(); };
+  if (filtered) $("#clear").onclick = () => { $("#q").value=""; $("#usage").value=""; $("#area").value=""; $("#repo").value=""; $("#autor").value=""; $("#state").value=""; $("#pkg").value=""; $("#cmd").value=""; ONLY_SEL = false; save(); render(); renderSel(); };
   if (!hits.length){ $("#list").innerHTML = `<p class="empty">Nenhuma skill encontrada com esses filtros. Tente outra palavra ou limpe os filtros.</p>`; return; }
   const groups = {};
   hits.forEach(d => (groups[d.a] ||= []).push(d));
@@ -371,8 +392,8 @@ function render(){
 }
 function save(){}
 
-["#q","#area","#repo","#autor","#state","#pkg","#cmd"].forEach(s => { $(s).value = ""; });
-["#q","#area","#repo","#autor","#state","#pkg","#cmd"].forEach(s => $(s).addEventListener("input", () => { save(); render(); }));
+["#q","#usage","#area","#repo","#autor","#state","#pkg","#cmd"].forEach(s => { $(s).value = ""; });
+["#q","#usage","#area","#repo","#autor","#state","#pkg","#cmd"].forEach(s => $(s).addEventListener("input", () => { save(); render(); }));
 render();
 renderSel();
 </script>

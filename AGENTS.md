@@ -55,7 +55,7 @@ Se o relatório mostrar `removidos`, confirme no GitHub que a skill saiu mesmo d
 
 Estas regras foram decididas pelo dono do repositório. Não mude sem ele pedir.
 
-1. A coleta inclui os dois manifestos de openai/plugins, as pastas de plugins referenciadas em repositórios externos, os marketplaces adicionais e os pacotes diretos de [config/sources.json](config/sources.json). A coleção openai/skills é legada. Exemplos de teste, outras plataformas e materiais não distribuídos como skills ficam fora da varredura. O catálogo não representa toda a oferta privada ou personalizada do ChatGPT.
+1. A coleta inclui os dois manifestos de openai/plugins, as pastas de plugins referenciadas em repositórios externos, os marketplaces adicionais e os pacotes diretos de [config/sources.json](config/sources.json). A coleção openai/skills é legada. Os projetos da organização OpenAI em `projects` incluem exemplos e rotinas de manutenção com SKILL.md, identificados por finalidade. Fixtures e plugins exclusivos de outras plataformas ficam de fora. Uma skill pode ter mais de uma finalidade conforme a origem. A presença no GitHub não garante instalação pelo diretório do ChatGPT. O catálogo não representa toda a oferta privada ou personalizada do ChatGPT.
 2. Autoria segue, em ordem, o nome em SKILL.md, no marketplace e no manifesto do plugin. Endereço de e-mail, desenvolvedor, nome da pasta e proprietário do repositório não determinam o autor.
 3. As categorias são OpenAI, OpenAI + parceiro (declaração conjunta explícita), Parceiros (autores externos, equipes e comunidade) e Sem autor declarado. Uma origem sem autor pode aproveitar a declaração de outra cópia idêntica. Declarações conflitantes ficam sem classificação. O autor informado pela fonte aparece no catálogo.
    Quando falta o autor, o histórico de publicação pode comprovar a origem de uma contribuição parceira. Registre a pasta e o commit em `partner_evidence`. Mostre a organização publicadora separadamente quando a autoria continuar sem declaração.
@@ -102,7 +102,7 @@ Ao mexer em `src/template.html`, mantenha tudo isto funcionando:
 
 1. Cabeçalho de largura total com o título, a linha "Por Rodrigo Brocchi", o texto de apresentação e os contadores (skills, nomes diferentes, áreas, repositórios).
 2. Busca por nome, descrição, área, plugin e nome de conector.
-3. Filtros de área, repositório, autoria, conectores ("Com conectores" e "Sem conectores") e comandos ("Roda comandos" e "Não roda comandos"), com a quantidade em cada opção. Exiba somente opções com pelo menos uma skill no catálogo.
+3. Filtros de finalidade, área, repositório, autoria, conectores ("Com conectores" e "Sem conectores") e comandos ("Roda comandos" e "Não roda comandos"), com a quantidade em cada opção. Exiba somente opções com pelo menos uma skill no catálogo.
 4. Linha de contagem que mostra os filtros ativos e o botão "Limpar filtros".
 5. A página sempre abre sem filtros. Filtros não são guardados no navegador.
 6. Em cada skill:

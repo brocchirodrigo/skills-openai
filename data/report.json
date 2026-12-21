@@ -1,28 +1,41 @@
 {
  "data": "2026-12-21",
- "total": 703,
+ "total": 775,
  "avisos_por_origem": {
   "legacy": 44
  },
- "somente_legado": 39,
+ "somente_legado": 37,
  "autoria": {
   "partner": 446,
-  "openai": 221,
-  "unknown": 36
+  "unknown": 108,
+  "openai": 221
  },
  "revisoes": {
   "CrowdStrike/foundry-skills": "2c1d13c4549a07dbb5c5f7f222fe68014502f467",
   "CrowdStrike/fusion-skills": "bca4672462490e4f8259bad7cf2aa5815478a339",
   "aws/agent-toolkit-for-aws": "b3e2fb352afe2884851ff6b7479527d015000af3",
+  "openai/build-hours": "4e04a131b1f7123c699f8a2d3cb50ae2319d04ea",
+  "openai/codex": "2ba60ed74e4518f9631adcc0339b8ed6878b5332",
   "openai/codex-security": "cc2c36e002363dbeee9fea051bacd7605284dcab",
   "openai/community-plugins": "a90599f63c069bc34bc3898c8c6ac907962a6961",
+  "openai/jillclimb": "0ebfe1cd020ea3e119eb54b6032e7ad606cece77",
   "openai/mcp-extensions": "8ffe0f651cf6118f666f6c3e76904b1d98a86ae9",
+  "openai/openai-agents-js": "825a3d936f7e12f3d5fc434040686ff91f22f600",
+  "openai/openai-agents-python": "9eb4e8379f905d91c9e71cdba70f9412d36304f2",
   "openai/openai-cli": "81b7b287971eecf9d3861cbf65202afe44d92a53",
   "openai/openai-codemod": "b326669bbc5b7e7e5f1355de38b8198a47832b14",
+  "openai/openai-cookbook": "66b18898e9f5d2663b1f54c451145e2cd056913f",
+  "openai/openai-dotnet": "9da8bfc3ca7916c31ff7f6f1843bca5fa7d47e6e",
+  "openai/openai-go": "8a2c69ac838b5958dd2c7fee7132066230bf85ee",
+  "openai/openai-guardrails-js": "cfbfdb5233bfb241abcb3e376306dd0df227e9c7",
+  "openai/openai-guardrails-python": "2488fca0d9789eca317a4b7d934a6df273a70763",
+  "openai/openai-ruby": "6f6bad35689077522c681113a0c9e33d0404fc00",
   "openai/php2shell-checker": "ffcd3fc82e5b404f2a04a95b2805ca7639d530fa",
   "openai/plugins": "9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4",
+  "openai/redcard": "7425e60c469c51960367bfe8b4608781a548220c",
   "openai/skills": "49f948faa9258a0c61caceaf225e179651397431",
   "openai/snap-o": "9232607778a2133380f4c30875dbfad5abc86a7a",
+  "openai/symphony": "be10a1b79df723d6d7612b5651c8522704dafb2e",
   "openai/traces.gl": "69b41b5954288c89e86a8305e6afd7a28de56324",
   "openai/tunnel-client": "c56b2ff7534acc75354b28616086eebe145e1226",
   "qodo-ai/qodo-skills": "4784208062947e917d3e39485efe9806f68cb0ac"
@@ -690,6 +703,411 @@
    "plugin": "php2shell-checker",
    "arquivos": 2,
    "marketplaces": []
+  },
+  "openai/build-hours:24-api-codex/skills/agentic-legibility": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/codex:codex-rs/skills/src/assets/samples/create-statusline": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/codex:codex-rs/skills/src/assets/samples/imagegen": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/codex:codex-rs/skills/src/assets/samples/match-settings-to-the-task": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/codex:codex-rs/skills/src/assets/samples/openai-docs": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/codex:codex-rs/skills/src/assets/samples/review-agent": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/codex:codex-rs/skills/src/assets/samples/skill-creator": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/codex:codex-rs/skills/src/assets/samples/skill-installer": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/jillclimb:.agents/skills/benchmark": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/jillclimb:.agents/skills/conformance": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/jillclimb:.agents/skills/coverage": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/jillclimb:.agents/skills/diagnose-panic-check": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/jillclimb:.agents/skills/inspect-cargo-workspace": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/jillclimb:.agents/skills/local-demo": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/jillclimb:.agents/skills/public-demo": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/jillclimb:.agents/skills/snapshot-versioning": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/jillclimb:.agents/skills/test-design": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/changeset-validation": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/code-change-verification": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/docs-sync": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/examples-run-analysis": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/final-release-review": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/implementation-final-review": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/implementation-kickoff": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/implementation-strategy": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/maintainer-review": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/openai-knowledge": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/pnpm-upgrade": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/pr-draft-summary": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/runtime-behavior-probe": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/sensitive-logging-audit": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:.agents/skills/test-coverage-improver": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:examples/docs/sandbox-agents/skills/invoice-total-fixer": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:examples/sandbox/data/coding-task/skills/credit-note-fixer": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-js:examples/tools/skills/csv-workbench": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/code-change-verification": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/docs-sync": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/examples-run-analysis": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/final-release-review": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/implementation-final-review": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/implementation-kickoff": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/implementation-strategy": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/maintainer-review": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/openai-knowledge": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/pr-draft-summary": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/release-candidate-prep": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/runtime-behavior-probe": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/sensitive-logging-audit": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:.agents/skills/test-coverage-improver": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:examples/sandbox/docs/skills/credit-note-fixer": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:examples/sandbox/healthcare_support/skills/prior-auth-packet-builder": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:examples/sandbox/tutorials/vision_website_clone/skills/playwright": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-agents-python:examples/tools/skills/csv-workbench": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-cookbook:.codex/skills/docs-editor": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-cookbook:examples/agents_api/apps/document_review/skills/expense-review-policy": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-cookbook:examples/evals/realtime_evals/skills/bootstrap-realtime-eval": {
+   "plugin": "Exemplo",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-dotnet:.github/skills/ingesting-spec": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-dotnet:.github/skills/running-tests": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-go:.agents/skills/improve-openai-go": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-go:.agents/skills/openai-go-pr-review": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-guardrails-js:.agents/skills/code-change-verification": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-guardrails-js:.agents/skills/implementation-final-review": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-guardrails-js:.agents/skills/implementation-kickoff": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-guardrails-js:.agents/skills/implementation-strategy": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-guardrails-js:.agents/skills/pr-draft-summary": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-guardrails-python:.agents/skills/code-change-verification": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-guardrails-python:.agents/skills/final-release-review": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-guardrails-python:.agents/skills/implementation-final-review": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-guardrails-python:.agents/skills/implementation-kickoff": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-guardrails-python:.agents/skills/implementation-strategy": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-guardrails-python:.agents/skills/maintainer-review": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-guardrails-python:.agents/skills/pr-draft-summary": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-ruby:.agents/skills/improve-openai-ruby": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/redcard:codex-skill/redcard": {
+   "plugin": "Projeto",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/symphony:.codex/skills/commit": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/symphony:.codex/skills/debug": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/symphony:.codex/skills/land": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/symphony:.codex/skills/linear": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/symphony:.codex/skills/pull": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/symphony:.codex/skills/push": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/symphony:.codex/skills/release": {
+   "plugin": "Manutenção",
+   "arquivos": 1,
+   "marketplaces": []
   }
  },
  "arquivos_por_repositorio": {
@@ -707,30 +1125,275 @@
   "openai/tunnel-client": 1,
   "openai/openai-codemod": 10,
   "openai/openai-cli": 1,
-  "openai/php2shell-checker": 2
+  "openai/php2shell-checker": 2,
+  "openai/build-hours": 1,
+  "openai/codex": 7,
+  "openai/jillclimb": 9,
+  "openai/openai-agents-js": 18,
+  "openai/openai-agents-python": 18,
+  "openai/openai-cookbook": 3,
+  "openai/openai-dotnet": 2,
+  "openai/openai-go": 2,
+  "openai/openai-guardrails-js": 5,
+  "openai/openai-guardrails-python": 7,
+  "openai/openai-ruby": 1,
+  "openai/redcard": 1,
+  "openai/symphony": 7
  },
- "nomes_distintos": 685,
- "arquivos_skill": 742,
+ "nomes_distintos": 733,
+ "arquivos_skill": 823,
  "por_repositorio": {
   "CrowdStrike/foundry-skills": 14,
   "CrowdStrike/fusion-skills": 7,
   "aws/agent-toolkit-for-aws": 29,
+  "openai/build-hours": 1,
+  "openai/codex": 7,
+  "openai/skills": 43,
   "openai/plugins": 547,
   "openai/codex-security": 29,
   "openai/community-plugins": 32,
+  "openai/jillclimb": 9,
   "openai/mcp-extensions": 2,
+  "openai/openai-agents-js": 18,
+  "openai/openai-agents-python": 18,
   "openai/openai-cli": 1,
   "openai/openai-codemod": 10,
+  "openai/openai-cookbook": 3,
+  "openai/openai-dotnet": 2,
+  "openai/openai-go": 2,
+  "openai/openai-guardrails-js": 5,
+  "openai/openai-guardrails-python": 7,
+  "openai/openai-ruby": 1,
   "openai/php2shell-checker": 2,
-  "openai/skills": 43,
+  "openai/redcard": 1,
   "openai/snap-o": 2,
+  "openai/symphony": 7,
   "openai/traces.gl": 2,
   "openai/tunnel-client": 1,
   "qodo-ai/qodo-skills": 5
  },
- "novos": [],
+ "novos": [
+  "agentic-legibility",
+  "create-statusline",
+  "match-settings-to-the-task",
+  "openai-docs",
+  "review-agent",
+  "skill-creator",
+  "benchmark",
+  "conformance",
+  "coverage",
+  "diagnose-panic-check",
+  "inspect-cargo-workspace",
+  "local-demo",
+  "public-demo",
+  "snapshot-versioning",
+  "test-design",
+  "changeset-validation",
+  "code-change-verification",
+  "docs-sync",
+  "examples-run-analysis",
+  "final-release-review",
+  "implementation-final-review",
+  "implementation-kickoff",
+  "implementation-strategy",
+  "maintainer-review",
+  "openai-knowledge",
+  "pnpm-upgrade",
+  "pr-draft-summary",
+  "runtime-behavior-probe",
+  "sensitive-logging-audit",
+  "test-coverage-improver",
+  "invoice-total-fixer",
+  "credit-note-fixer",
+  "csv-workbench",
+  "code-change-verification",
+  "docs-sync",
+  "examples-run-analysis",
+  "final-release-review",
+  "pr-draft-summary",
+  "release-candidate-prep",
+  "runtime-behavior-probe",
+  "sensitive-logging-audit",
+  "test-coverage-improver",
+  "prior-auth-packet-builder",
+  "playwright",
+  "docs-editor",
+  "expense-review-policy",
+  "bootstrap-realtime-eval",
+  "ingesting-spec",
+  "running-tests",
+  "improve-openai-go",
+  "openai-go-pr-review",
+  "code-change-verification",
+  "implementation-final-review",
+  "implementation-kickoff",
+  "implementation-strategy",
+  "pr-draft-summary",
+  "code-change-verification",
+  "final-release-review",
+  "implementation-final-review",
+  "implementation-kickoff",
+  "implementation-strategy",
+  "maintainer-review",
+  "pr-draft-summary",
+  "improve-openai-ruby",
+  "redcard",
+  "commit",
+  "debug",
+  "land",
+  "linear",
+  "pull",
+  "push",
+  "release"
+ ],
  "descricao_mudou": [],
  "removidos": [],
- "sem_resumo": [],
- "sem_area": []
+ "sem_resumo": [
+  "agentic-legibility",
+  "create-statusline",
+  "match-settings-to-the-task",
+  "openai-docs",
+  "review-agent",
+  "skill-creator",
+  "benchmark",
+  "conformance",
+  "coverage",
+  "diagnose-panic-check",
+  "inspect-cargo-workspace",
+  "local-demo",
+  "public-demo",
+  "snapshot-versioning",
+  "test-design",
+  "changeset-validation",
+  "code-change-verification",
+  "docs-sync",
+  "examples-run-analysis",
+  "final-release-review",
+  "implementation-final-review",
+  "implementation-kickoff",
+  "implementation-strategy",
+  "maintainer-review",
+  "openai-knowledge",
+  "pnpm-upgrade",
+  "pr-draft-summary",
+  "runtime-behavior-probe",
+  "sensitive-logging-audit",
+  "test-coverage-improver",
+  "invoice-total-fixer",
+  "credit-note-fixer",
+  "csv-workbench",
+  "code-change-verification",
+  "docs-sync",
+  "examples-run-analysis",
+  "final-release-review",
+  "pr-draft-summary",
+  "release-candidate-prep",
+  "runtime-behavior-probe",
+  "sensitive-logging-audit",
+  "test-coverage-improver",
+  "prior-auth-packet-builder",
+  "playwright",
+  "docs-editor",
+  "expense-review-policy",
+  "bootstrap-realtime-eval",
+  "ingesting-spec",
+  "running-tests",
+  "improve-openai-go",
+  "openai-go-pr-review",
+  "code-change-verification",
+  "implementation-final-review",
+  "implementation-kickoff",
+  "implementation-strategy",
+  "pr-draft-summary",
+  "code-change-verification",
+  "final-release-review",
+  "implementation-final-review",
+  "implementation-kickoff",
+  "implementation-strategy",
+  "maintainer-review",
+  "pr-draft-summary",
+  "improve-openai-ruby",
+  "redcard",
+  "commit",
+  "debug",
+  "land",
+  "linear",
+  "pull",
+  "push",
+  "release"
+ ],
+ "sem_area": [
+  "agentic-legibility",
+  "create-statusline",
+  "match-settings-to-the-task",
+  "openai-docs",
+  "review-agent",
+  "skill-creator",
+  "benchmark",
+  "conformance",
+  "coverage",
+  "diagnose-panic-check",
+  "inspect-cargo-workspace",
+  "local-demo",
+  "public-demo",
+  "snapshot-versioning",
+  "test-design",
+  "changeset-validation",
+  "code-change-verification",
+  "docs-sync",
+  "examples-run-analysis",
+  "final-release-review",
+  "implementation-final-review",
+  "implementation-kickoff",
+  "implementation-strategy",
+  "maintainer-review",
+  "openai-knowledge",
+  "pnpm-upgrade",
+  "pr-draft-summary",
+  "runtime-behavior-probe",
+  "sensitive-logging-audit",
+  "test-coverage-improver",
+  "invoice-total-fixer",
+  "credit-note-fixer",
+  "csv-workbench",
+  "code-change-verification",
+  "docs-sync",
+  "examples-run-analysis",
+  "final-release-review",
+  "pr-draft-summary",
+  "release-candidate-prep",
+  "runtime-behavior-probe",
+  "sensitive-logging-audit",
+  "test-coverage-improver",
+  "prior-auth-packet-builder",
+  "playwright",
+  "docs-editor",
+  "expense-review-policy",
+  "bootstrap-realtime-eval",
+  "ingesting-spec",
+  "running-tests",
+  "improve-openai-go",
+  "openai-go-pr-review",
+  "code-change-verification",
+  "implementation-final-review",
+  "implementation-kickoff",
+  "implementation-strategy",
+  "pr-draft-summary",
+  "code-change-verification",
+  "final-release-review",
+  "implementation-final-review",
+  "implementation-kickoff",
+  "implementation-strategy",
+  "maintainer-review",
+  "pr-draft-summary",
+  "improve-openai-ruby",
+  "redcard",
+  "commit",
+  "debug",
+  "land",
+  "linear",
+  "pull",
+  "push",
+  "release"
+ ]
 }

@@ -10,12 +10,12 @@ Cada skill aparece com um resumo em português, a área de uso, o link para a pa
 
 ## O que tem no catálogo
 
-O levantamento de 21/12/2026 reuniu 742 arquivos em **703 skills** com 685 nomes distintos em 15 repositórios. Consulte [o relatório](data/report.json) para os números da última atualização.
+O levantamento de 21/12/2026 reuniu 823 arquivos em **775 skills** com 733 nomes distintos em 28 repositórios. Consulte [o relatório](data/report.json) para os números da última atualização.
 
 ## Como usar a página
 
 1. **Busque** por nome, descrição, área, plugin ou conector.
-2. **Filtre** por área, repositório, autoria, conectores e se a skill roda comandos no terminal.
+2. **Filtre** por finalidade, área, repositório, autoria, conectores e se a skill roda comandos no terminal.
 3. **Copie para o chat.** O botão copia uma solicitação para o Codex desktop ou ChatGPT. Em “Como usar e instalar”, os comandos de terminal ficam separados das instruções de chat. A disponibilidade varia conforme conta e produto.
 4. **Monte uma seleção:** marque várias skills com "Acrescentar seleção". A seleção fica salva no navegador e o botão "Copiar pedido para o Codex" gera um texto que pede ao Codex para baixar cada skill em `~/.agents/skills/<nome>/`, sem instalar conectores nem pacotes sem perguntar antes.
 5. **Confira antes de instalar:** cada skill tem os blocos "O que instala e executa", "Como usar e instalar" e "Descrição original (inglês)".
@@ -24,7 +24,7 @@ A página é um único arquivo HTML estático. Não chama nenhuma API, não usa 
 
 ## Quem entra no catálogo
 
-1. A coleta inclui os dois manifestos de openai/plugins, as pastas de plugins referenciadas em repositórios externos, os marketplaces adicionais e os pacotes diretos de [config/sources.json](config/sources.json). A coleção openai/skills é legada. Exemplos de teste, outras plataformas e materiais não distribuídos como skills ficam fora da varredura. O catálogo não representa toda a oferta privada ou personalizada do ChatGPT.
+1. A coleta inclui os dois manifestos de openai/plugins, as pastas de plugins referenciadas em repositórios externos, os marketplaces adicionais e os pacotes diretos de [config/sources.json](config/sources.json). A coleção openai/skills é legada. Os projetos da organização OpenAI em `projects` incluem exemplos e rotinas de manutenção com SKILL.md, identificados por finalidade. Fixtures e plugins exclusivos de outras plataformas ficam de fora. Uma skill pode ter mais de uma finalidade conforme a origem. A presença no GitHub não garante instalação pelo diretório do ChatGPT. O catálogo não representa toda a oferta privada ou personalizada do ChatGPT.
 2. Autoria segue, em ordem, o nome em SKILL.md, no marketplace e no manifesto do plugin. Endereço de e-mail, desenvolvedor, nome da pasta e proprietário do repositório não determinam o autor.
 3. As categorias são OpenAI, OpenAI + parceiro (declaração conjunta explícita), Parceiros (autores externos, equipes e comunidade) e Sem autor declarado. Uma origem sem autor pode aproveitar a declaração de outra cópia idêntica. Declarações conflitantes ficam sem classificação. O autor informado pela fonte aparece no catálogo.
    Quando falta o autor, o histórico de publicação pode comprovar a origem de uma contribuição parceira. Registre a pasta e o commit em `partner_evidence`. Mostre a organização publicadora separadamente quando a autoria continuar sem declaração.

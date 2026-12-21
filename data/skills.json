@@ -2035,6 +2035,300 @@
   "autoria": "partner"
  },
  {
+  "n": "agentic-legibility",
+  "pt": "Avalia se a estrutura e a documentação do repositório facilitam o trabalho de agentes.",
+  "en": "Score a repository's agentic legibility from repo-visible evidence only. Use when Codex needs to audit how easy a codebase is for coding agents to discover, bootstrap, validate, and navigate, especially for harness-engineering reviews, developer-experience audits, repo cleanup, or before/after comparisons after improving docs, tooling, or architectural constraints.",
+  "a": "Codex",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "build-hours",
+    "path": "24-api-codex/skills/agentic-legibility",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/score_repo.py"
+  ],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "create-statusline",
+  "pt": "Configura uma linha de status personalizada no terminal do Codex.",
+  "en": "Build and enable a custom MCP statusline for the Codex CLI. Use when someone wants a provider that displays information in the terminal footer.",
+  "a": "Codex",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "codex",
+    "path": "codex-rs/skills/src/assets/samples/create-statusline",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "assets/statusline.py",
+   "references/statusline.d.ts"
+  ],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "imagegen",
+  "pt": "Gera ou edita imagens a partir de instruções e referências visuais.",
+  "en": "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas.",
+  "a": "Design",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "skills",
+    "path": "skills/.system/imagegen",
+    "p": ".system",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
+   },
+   {
+    "o": "openai",
+    "r": "codex",
+    "path": "codex-rs/skills/src/assets/samples/imagegen",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [
+   "pip: openai",
+   "pip: pillow",
+   "uv: openai",
+   "uv: pillow"
+  ],
+  "cmd": [
+   "scripts/image_gen.py",
+   "scripts/remove_chroma_key.py"
+  ],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "match-settings-to-the-task",
+  "pt": "Ajusta as configurações do Codex às necessidades da tarefa.",
+  "en": "Adjust your own Codex settings to match the task. Use when the user asks for a settings change or their goals for depth, speed, cost, or parallel work may call for one.",
+  "a": "Codex",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "codex",
+    "path": "codex-rs/skills/src/assets/samples/match-settings-to-the-task",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "openai-docs",
+  "pt": "Orienta o uso das APIs da OpenAI e responde a dúvidas sobre o Codex e o modo Trabalho.",
+  "en": "API first-timers, Codex/Work Q&A. If the user already has an OpenAI API integration, skip this skill for API questions and use the developer docs. Read this skill before answering how Codex or ChatGPT Work behaves, where to find a feature, or how to configure or troubleshoot this app or coding agent. This includes conversation history, model and cache behavior, instruction precedence, permissions, and tool availability. Use for API onboarding only when the user is connecting to the OpenAI API for the first time. Skip action requests, such as scheduling an automation, and tasks fully answered by supplied text or data.",
+  "a": "Codex",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "codex",
+    "path": "codex-rs/skills/src/assets/samples/openai-docs",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/fetch-codex-manual.mjs",
+   "scripts/resolve-latest-model-info.cjs"
+  ],
+  "sh": true,
+  "dep": [
+   "connector_placeholder"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "review-agent",
+  "pt": "Revisa alterações de código em busca de defeitos sem modificar os arquivos.",
+  "en": "Perform a read-only, defect-first review of a specified code change and return every actionable finding. Use when another agent delegates review of uncommitted changes, a base-branch diff, a commit, or custom review instructions.",
+  "a": "Codex",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "codex",
+    "path": "codex-rs/skills/src/assets/samples/review-agent",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "skill-creator",
+  "pt": "Ajuda a criar ou atualizar uma skill.",
+  "en": "Create or update a Codex skill with appropriately scoped instructions and any needed supporting resources.",
+  "a": "Skills e plugins",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "codex",
+    "path": "codex-rs/skills/src/assets/samples/skill-creator",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/generate_openai_yaml.py",
+   "scripts/init_skill.py",
+   "scripts/quick_validate.py"
+  ],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "skill-installer",
+  "pt": "Instala skills do catálogo da OpenAI ou de um repositório do GitHub.",
+  "en": "Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (including private repos).",
+  "a": "Skills e plugins",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "skills",
+    "path": "skills/.system/skill-installer",
+    "p": ".system",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": "",
+    "flag": "legacy",
+    "scope": "repo",
+    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
+   },
+   {
+    "o": "openai",
+    "r": "codex",
+    "path": "codex-rs/skills/src/assets/samples/skill-installer",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/github_utils.py",
+   "scripts/install-skill-from-github.py",
+   "scripts/list-skills.py"
+  ],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
   "n": "assess-patch-risk",
   "pt": "Avalia o risco de uma correção.",
   "en": "Assess an immutable patch artifact's program impact, regression risk, and auto-merge eligibility. Use for generated patch files, provider pull-request diffs, or commit ranges when reviewers need evidence about affected runtime paths, contracts, tests, and recoverability. This skill is read-only and does not generate, edit, apply, push, or merge the patch.",
@@ -5209,6 +5503,285 @@
   "autoria": "partner"
  },
  {
+  "n": "benchmark",
+  "pt": "Mede o desempenho dos interpretadores do projeto Jillclimb.",
+  "en": "Measure jillclimb and willclimb performance, profile JavaScript and WebAssembly workloads with Callgrind, or refresh pinned benchmark inputs.",
+  "a": "Dados",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "jillclimb",
+    "path": ".agents/skills/benchmark",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "conformance",
+  "pt": "Examina resultados de conformidade e investiga divergências entre interpretadores.",
+  "en": "Assess jillclimb conformance results, investigate mismatches, compare engines or update pinned suites such as Test262.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "jillclimb",
+    "path": ".agents/skills/conformance",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "coverage",
+  "pt": "Mede a cobertura de linhas e ramificações nos testes em Rust.",
+  "en": "Collect and audit Rust line and branch coverage for the jillclimb and willclimb interpreters, extensions and shared libraries.",
+  "a": "Dados",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "jillclimb",
+    "path": ".agents/skills/coverage",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/collect.sh"
+  ],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "diagnose-panic-check",
+  "pt": "Localiza a origem de falhas do tipo panic no código Rust do projeto.",
+  "en": "Trace a retained Rust panic path in jillclimb, willclimb or their WebAssembly bridge and verify the fix on Linux.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "jillclimb",
+    "path": ".agents/skills/diagnose-panic-check",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "inspect-cargo-workspace",
+  "pt": "Examina as dependências e os componentes do projeto no Cargo.",
+  "en": "Inspect the interpreter dependency graph in Cargo, verify the exported crates or dry-run their packaging offline.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "jillclimb",
+    "path": ".agents/skills/inspect-cargo-workspace",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "local-demo",
+  "pt": "Executa e verifica uma demonstração local do Jillclimb.",
+  "en": "Run the jillclimb shell or preview and check the time-travel JavaScript console locally.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "jillclimb",
+    "path": ".agents/skills/local-demo",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "public-demo",
+  "pt": "Publica ou atualiza a demonstração do Jillclimb para navegadores.",
+  "en": "Publish or refresh the jillclimb browser demo from origin/main when the user requests deployment.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "jillclimb",
+    "path": ".agents/skills/public-demo",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "snapshot-versioning",
+  "pt": "Revisa a compatibilidade entre versões dos dados de execução salvos.",
+  "en": "Use when changing or reviewing bytecode, caches, runtime snapshots or language semantics that affect restored behavior. Covers breaking changes, saved verification costs, storage accounting, version bumps, migrations, compatibility fixtures and restore coverage.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "jillclimb",
+    "path": ".agents/skills/snapshot-versioning",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "test-design",
+  "pt": "Seleciona testes e verificações para alterações nos interpretadores.",
+  "en": "Choose a suite and assertions for jillclimb or willclimb when fixing a bug, adding behavior or checking whether existing tests catch a regression.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "jillclimb",
+    "path": ".agents/skills/test-design",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
   "n": "bits-and-bolts",
   "pt": "Localiza peças CAD reutilizáveis.",
   "en": "Browse, inspect, and pick reusable CAD parts with the Bits & Bolts plugin.",
@@ -5279,6 +5852,1022 @@
    }
   ],
   "autoria": "openai"
+ },
+ {
+  "n": "changeset-validation",
+  "pt": "Confere as notas de mudança com as alterações no SDK JavaScript.",
+  "en": "Validate changesets in openai-agents-js using LLM judgment against git diffs (including uncommitted local changes). Use when packages/ or .changeset/ are modified, or when verifying PR changeset compliance and bump level.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/changeset-validation",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/changeset-assign-milestone.mjs",
+   "scripts/changeset-prompt.mjs",
+   "scripts/changeset-prompt.test.mjs",
+   "scripts/changeset-validation-result.mjs",
+   "scripts/run-fixtures.sh"
+  ],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "code-change-verification",
+  "pt": "Executa as verificações obrigatórias de compilação, testes e estilo do projeto.",
+  "en": "Run the required final install, build, type, lint, test, and format checks after eligible SDK changes pass review.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/code-change-verification",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/run.mjs",
+   "scripts/run.ps1",
+   "scripts/run.sh"
+  ],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "docs-sync",
+  "pt": "Confere se a documentação acompanha as mudanças no SDK.",
+  "en": "Audit or update authored English SDK documentation within a requested topic or diff using implementation evidence.",
+  "a": "Documentos",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/docs-sync",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "examples-run-analysis",
+  "pt": "Analisa registros e código de exemplos já executados no SDK.",
+  "en": "Analyze logs and source from a completed repository example run. Never execute or control examples.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/examples-run-analysis",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "final-release-review",
+  "pt": "Compara a versão candidata do SDK com a versão anterior antes da publicação.",
+  "en": "Assess a JS SDK release candidate or release plan against the previous release and recommend ship or block.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/final-release-review",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/find_latest_release_tag.sh"
+  ],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "implementation-final-review",
+  "pt": "Revisa a implementação concluída antes da verificação final.",
+  "en": "Review completed implementation changes before final verification. Use when repository policy requires independent review or the user explicitly requests it.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/implementation-final-review",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   },
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/implementation-final-review",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/prepare_review_round.py",
+   "scripts/review_protocol.py",
+   "scripts/review_state.py",
+   "scripts/test_prepare_review_round.py",
+   "scripts/test_review_protocol.py",
+   "scripts/test_review_state.py"
+  ],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "implementation-kickoff",
+  "pt": "Prepara uma área de trabalho isolada e organiza a entrega das alterações.",
+  "en": "Carry implementation through an isolated worktree and local handoff. Use only when this skill is explicitly invoked.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/implementation-kickoff",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   },
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/implementation-kickoff",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/test_validate_handoff.py",
+   "scripts/validate_handoff.py"
+  ],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "implementation-strategy",
+  "pt": "Define o escopo da implementação e os requisitos de compatibilidade do projeto.",
+  "en": "Choose supported scope and compatibility boundaries for SDK behavior changes; revisit when feedback changes the design.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/implementation-strategy",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   },
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/implementation-strategy",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "maintainer-review",
+  "pt": "Avalia a necessidade e o impacto de uma proposta ou alteração no GitHub.",
+  "en": "Assess a GitHub issue or PR for demonstrated need, supported alternatives, correctness, and maintainer action. Desk review only.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/maintainer-review",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   },
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/maintainer-review",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "openai-knowledge",
+  "pt": "Consulta a documentação das APIs e da plataforma da OpenAI.",
+  "en": "Retrieve authoritative OpenAI API and platform documentation when an integration or claim needs current external evidence.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/openai-knowledge",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   },
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/openai-knowledge",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "pnpm-upgrade",
+  "pt": "Verifica e atualiza a versão do pnpm usada pelo SDK.",
+  "en": "Keep pnpm current: preflight the published package and pnpm/action-setup self-installer, update pnpm locally, align packageManager in package.json, and refresh CI pins. Use this when refreshing the pnpm toolchain manually or in automation.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/pnpm-upgrade",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/preflight.mjs"
+  ],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "pr-draft-summary",
+  "pt": "Prepara um título, uma descrição e um nome de branch para a revisão de código.",
+  "en": "Prepare a local PR title, branch and template-based description, including verified merged sources for Python/TypeScript alignment.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/pr-draft-summary",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "runtime-behavior-probe",
+  "pt": "Planeja verificações do comportamento do SDK em execução e solicita aprovação para realizá-las.",
+  "en": "Plan and, after explicit approval, execute runtime-behavior probes for local or live integrations. Use only when explicitly invoked to verify behavior that code review and normal tests cannot settle; define a controlled validation matrix, keep disposable JS probes outside tracked paths, and report observed evidence.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/runtime-behavior-probe",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "templates/typescript_probe.ts"
+  ],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "sensitive-logging-audit",
+  "pt": "Verifica se os registros de diagnóstico do SDK expõem dados sensíveis.",
+  "en": "Audit or fix sensitive-data exposure in JS SDK diagnostics, exceptions, logging, and telemetry.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/sensitive-logging-audit",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/inventory-logging.mjs",
+   "scripts/inventory-logging.test.mjs"
+  ],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "test-coverage-improver",
+  "pt": "Mede a cobertura de testes do SDK e identifica casos que faltam.",
+  "en": "Measure JS SDK coverage or address measured coverage gaps. Use for coverage audits and metric regressions, not routine test additions.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": ".agents/skills/test-coverage-improver",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "invoice-total-fixer",
+  "pt": "Corrige o cálculo de totais de faturas em um exemplo do SDK.",
+  "en": "Use when fixing invoice total calculations in the sandbox quickstart repository.",
+  "a": "Finanças e contabilidade",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": "examples/docs/sandbox-agents/skills/invoice-total-fixer",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "credit-note-fixer",
+  "pt": "Corrige a formatação de uma nota de crédito no exemplo e verifica o resultado.",
+  "en": "Fix the tiny credit-note formatting bug and rerun the exact targeted test command.",
+  "a": "Finanças e contabilidade",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": "examples/sandbox/data/coding-task/skills/credit-note-fixer",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   },
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": "examples/sandbox/docs/skills/credit-note-fixer",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "csv-workbench",
+  "pt": "Analisa arquivos CSV e resume os resultados numéricos.",
+  "en": "Analyze CSV files in /mnt/data and return concise numeric summaries.",
+  "a": "Dados",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-js",
+    "path": "examples/tools/skills/csv-workbench",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   },
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": "examples/tools/skills/csv-workbench",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "code-change-verification",
+  "pt": "Executa as verificações obrigatórias de compilação, testes e estilo do projeto.",
+  "en": "Run the required final formatting, lint, type, and test checks after eligible SDK changes pass review.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/code-change-verification",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/run.ps1",
+   "scripts/run.sh"
+  ],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "docs-sync",
+  "pt": "Confere se a documentação acompanha as mudanças no SDK.",
+  "en": "Audit or update English SDK documentation against the requested implementation scope.",
+  "a": "Documentos",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/docs-sync",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "examples-run-analysis",
+  "pt": "Analisa registros e código de exemplos já executados no SDK.",
+  "en": "Analyze logs and source from a completed manual examples run. Never execute or control examples.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/examples-run-analysis",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "final-release-review",
+  "pt": "Compara a versão candidata do SDK com a versão anterior antes da publicação.",
+  "en": "Assess a Python SDK release candidate or release plan against the previous release and recommend ship or block.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/final-release-review",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/find_latest_release_tag.sh"
+  ],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "pr-draft-summary",
+  "pt": "Prepara um título, uma descrição e um nome de branch para a revisão de código.",
+  "en": "Prepare a local PR title, branch and template-based description, including the merged source PR for Python/TypeScript alignment.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/pr-draft-summary",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "release-candidate-prep",
+  "pt": "Prepara a versão candidata do SDK Python para revisão.",
+  "en": "Prepare a local Python SDK release candidate in a dedicated worktree. Use only when explicitly invoked with a version.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/release-candidate-prep",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/prepare.py",
+   "scripts/test_prepare.py"
+  ],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "runtime-behavior-probe",
+  "pt": "Planeja verificações do comportamento do SDK em execução e solicita aprovação para realizá-las.",
+  "en": "Plan controlled runtime probes when explicitly invoked; execute only after the required probe approval.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/runtime-behavior-probe",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "templates/python_probe.py"
+  ],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "sensitive-logging-audit",
+  "pt": "Verifica se os registros de diagnóstico do SDK expõem dados sensíveis.",
+  "en": "Audit or fix sensitive-data exposure in Python SDK diagnostics, exceptions, logging, and telemetry.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/sensitive-logging-audit",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/inventory_logging.py",
+   "scripts/test_inventory.py"
+  ],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "test-coverage-improver",
+  "pt": "Mede a cobertura de testes do SDK e identifica casos que faltam.",
+  "en": "Measure Python SDK coverage or address measured coverage gaps. Use for coverage audits and metric regressions, not routine test additions.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": ".agents/skills/test-coverage-improver",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "prior-auth-packet-builder",
+  "pt": "Organiza documentos de um caso de exemplo para um pedido de autorização prévia.",
+  "en": "Build a concise prior authorization packet from local case files and payer policy docs.",
+  "a": "Documentos",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": "examples/sandbox/healthcare_support/skills/prior-auth-packet-builder",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "playwright",
+  "pt": "Demonstra como automatizar um navegador e capturar páginas com o Playwright.",
+  "en": "Use when the task requires capturing or automating a real browser from the terminal.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-agents-python",
+    "path": "examples/sandbox/tutorials/vision_website_clone/skills/playwright",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
  },
  {
   "n": "openai-cli",
@@ -5618,6 +7207,618 @@
   ],
   "con": [],
   "autoria": "openai"
+ },
+ {
+  "n": "docs-editor",
+  "pt": "Revisa textos, notebooks e páginas do OpenAI Cookbook.",
+  "en": "Review and edit OpenAI Cookbook notebooks, Markdown, and MDX for technical accuracy, clarity, grammar, consistency, runnable examples, and repository publication requirements. Use for editorial reviews, pre-merge documentation checks, or notebook Markdown-cell sweeps in openai-cookbook.",
+  "a": "Documentos",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-cookbook",
+    "path": ".codex/skills/docs-editor",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "expense-review-policy",
+  "pt": "Compara faturas e contratos com a política de contas a pagar do exemplo.",
+  "en": "Review invoices and contracts against accounts-payable policy before human approval.",
+  "a": "Finanças e contabilidade",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-cookbook",
+    "path": "examples/agents_api/apps/document_review/skills/expense-review-policy",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "bootstrap-realtime-eval",
+  "pt": "Prepara uma pasta para avaliar interações em tempo real no OpenAI Cookbook.",
+  "en": "Bootstrap a new realtime eval folder inside this cookbook repo by choosing the right harness from examples/evals/realtime_evals, scaffolding prompt/tools/data files, generating a useful README, and validating it with smoke, full eval, and test runs. Use when a user wants to start a new crawl, walk, or run realtime eval in this repository.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-cookbook",
+    "path": "examples/evals/realtime_evals/skills/bootstrap-realtime-eval",
+    "p": "Exemplo",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [
+   "brew: ffmpeg"
+  ],
+  "cmd": [
+   "scripts/bootstrap_realtime_eval.py"
+  ],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "ingesting-spec",
+  "pt": "Orienta a incorporação da especificação TypeSpec ao SDK .NET.",
+  "en": "Guide for ingesting the latest OpenAI TypeSpec specification into the openai-dotnet SDK. Use this when asked to update or ingest OpenAI API specs, copy base TypeSpec files from upstream, fix client TSP compile errors, or run code generation for new API areas.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-dotnet",
+    "path": ".github/skills/ingesting-spec",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [
+   "npx: tsp"
+  ],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "running-tests",
+  "pt": "Orienta a execução dos testes do SDK .NET.",
+  "en": "Guide for running tests in the openai-dotnet repository. Use this when asked to run, debug, or validate tests, or when writing new tests. Explains test modes (Playback, Record, Live), how to identify recorded vs non-recorded tests, environment variable configuration, and what to do when recordings are missing or stale.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-dotnet",
+    "path": ".github/skills/running-tests",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "improve-openai-go",
+  "pt": "Revisa o SDK Go para identificar problemas que afetam os usuários.",
+  "en": "Audit openai-go during scheduled or repeated maintainer runs for correctness bugs, security weaknesses, performance problems, rough edges, non-idiomatic Go, test gaps, code organization, and architecture, then report one prioritized recommendation with evidence. Use for recurring proactive repository maintenance and rotating whole-codebase review; do not use for feature work, code changes, autonomous publishing, or pull-request stewardship.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-go",
+    "path": ".agents/skills/improve-openai-go",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "openai-go-pr-review",
+  "pt": "Revisa alterações, branches e pedidos de integração no SDK Go.",
+  "en": "Exhaustively review committed openai-go pull requests, branches, and commit ranges, or provide best-effort review of uncommitted local changes, for Go correctness, SDK compatibility, generated-code ownership, provider security, and repository-specific gotchas.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-go",
+    "path": ".agents/skills/openai-go-pr-review",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "code-change-verification",
+  "pt": "Executa as verificações obrigatórias de compilação, testes e estilo do projeto.",
+  "en": "Select and run Guardrails verification for code, dependency, test, tooling, documentation, or repository-workflow changes.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-guardrails-js",
+    "path": ".agents/skills/code-change-verification",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "implementation-final-review",
+  "pt": "Revisa a implementação concluída antes da verificação final.",
+  "en": "Prepare independent review of a complete Guardrails change before pushing or updating a PR, using the repository adversarial-review procedure.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-guardrails-js",
+    "path": ".agents/skills/implementation-final-review",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "implementation-kickoff",
+  "pt": "Prepara uma área de trabalho isolada e organiza a entrega das alterações.",
+  "en": "Start or resume a requested Guardrails implementation or PR takeover in the selected linked worktree with bounded scope and verification.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-guardrails-js",
+    "path": ".agents/skills/implementation-kickoff",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "implementation-strategy",
+  "pt": "Define o escopo da implementação e os requisitos de compatibilidade do projeto.",
+  "en": "Choose bounded implementation scope and existing owning modules before Guardrails runtime, configuration, client, resource, streaming, Agents, or SDK compatibility changes and feedback fixes.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-guardrails-js",
+    "path": ".agents/skills/implementation-strategy",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "pr-draft-summary",
+  "pt": "Prepara um título, uma descrição e um nome de branch para a revisão de código.",
+  "en": "Draft a Guardrails PR from its complete final diff and carry out authorized CI and review follow-up, including stacked PRs and takeovers.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-guardrails-js",
+    "path": ".agents/skills/pr-draft-summary",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "code-change-verification",
+  "pt": "Executa as verificações obrigatórias de compilação, testes e estilo do projeto.",
+  "en": "Run the mandatory verification stack when changes affect runtime code, tests, examples, or build and test behavior in the OpenAI Guardrails Python repository.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-guardrails-python",
+    "path": ".agents/skills/code-change-verification",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/run.ps1",
+   "scripts/run.sh"
+  ],
+  "sh": true,
+  "dep": [
+   "parent_path"
+  ],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "final-release-review",
+  "pt": "Compara a versão candidata do SDK com a versão anterior antes da publicação.",
+  "en": "Review an openai-guardrails-python release plan or final release candidate against the previous remote tag, determine the compatible release type, audit runtime and packaging risk, inspect current CI, and produce an English ship-or-block report. Use for pre-release readiness checks, not ordinary PR review or implementation.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-guardrails-python",
+    "path": ".agents/skills/final-release-review",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/find_latest_release_tag.sh"
+  ],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "implementation-final-review",
+  "pt": "Revisa a implementação concluída antes da verificação final.",
+  "en": "Perform the repository's risk-tiered independent final review before implementation completion. Use only when explicitly invoked or when repository instructions require it after behavior-impacting implementation work; audit the complete task diff, supported contracts, lifecycle and security boundaries, complexity, and tests before final verification.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-guardrails-python",
+    "path": ".agents/skills/implementation-final-review",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/review_protocol.py",
+   "scripts/review_state.py",
+   "scripts/test_review_protocol.py",
+   "scripts/test_review_state.py",
+   "scripts/test_skill_contract.py"
+  ],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "implementation-kickoff",
+  "pt": "Prepara uma área de trabalho isolada e organiza a entrega das alterações.",
+  "en": "Start and carry an explicitly invoked openai-guardrails-python implementation through a fresh isolated worktree and a local PR-ready handoff. Fetch the latest origin/main, keep task changes uncommitted, replay them onto the latest main before final review, run applicable verification and $implementation-final-review, use $pr-draft-summary to generate the complete PR draft and branch name, then create one clean local commit with takeover provenance when applicable. Use only when the user explicitly invokes this skill; never push, open a PR, or mutate GitHub.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-guardrails-python",
+    "path": ".agents/skills/implementation-kickoff",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/test_validate_handoff.py",
+   "scripts/validate_handoff.py"
+  ],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "implementation-strategy",
+  "pt": "Define o escopo da implementação e os requisitos de compatibilidade do projeto.",
+  "en": "Choose compatibility-aware scope for runtime and API changes in openai-guardrails-python. Use before initial implementation and each review-feedback batch to decide whether to patch, reset the design, preserve compatibility, or reject unsupported cases.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-guardrails-python",
+    "path": ".agents/skills/implementation-strategy",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "maintainer-review",
+  "pt": "Avalia a necessidade e o impacto de uma proposta ou alteração no GitHub.",
+  "en": "Assess an openai-guardrails-python GitHub issue or pull request as a maintainer. Use to verify the claimed need and practical impact, compare supported alternatives or competing approaches, separate code quality from repository readiness, recommend the maintainer action, and draft a copy-ready comment when evidence, changes, or closure should be requested.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-guardrails-python",
+    "path": ".agents/skills/maintainer-review",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "pr-draft-summary",
+  "pt": "Prepara um título, uma descrição e um nome de branch para a revisão de código.",
+  "en": "Create the required PR-ready summary block, branch suggestion, title, and draft description for openai-guardrails-python after runtime, tests, examples, build/test configuration, or behavior-impacting docs change.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-guardrails-python",
+    "path": ".agents/skills/pr-draft-summary",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "improve-openai-ruby",
+  "pt": "Investiga defeitos do SDK Ruby que afetam os usuários.",
+  "en": "Investigate customer-impacting OpenAI Ruby SDK defects and privately handled security risks, then dispatch at most five evidenced, independent fixes to isolated project worktrees.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "openai-ruby",
+    "path": ".agents/skills/improve-openai-ruby",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
  },
  {
   "n": "phpcheck-server",
@@ -28593,6 +30794,38 @@
   "autoria": "openai"
  },
  {
+  "n": "redcard",
+  "pt": "Instala, diagnostica e executa o Red Card pelo Codex no aplicativo ChatGPT para macOS.",
+  "en": "Install, diagnose, and run the self-contained Red Card runtime through Codex in the ChatGPT macOS app from any task or project. Use when the user invokes $redcard or asks Codex to install, configure, troubleshoot, or run Red Card. Codex owns every shell command and requests scoped outside-sandbox execution for installation, dependency downloads, and real runs that need macOS hardware or app access; the user only handles required approval, macOS, Chrome, and Google-account UI actions.",
+  "a": "Codex",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "redcard",
+    "path": "codex-skill/redcard",
+    "p": "Projeto",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/install-runtime.sh",
+   "scripts/run-redcard.sh"
+  ],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
   "n": "aspnet-core",
   "pt": "Cria e moderniza aplicações web em .NET com ASP.NET Core.",
   "en": "Build, review, refactor, or architect ASP.NET Core web applications using current official guidance for .NET web development. Use when working on Blazor Web Apps, Razor Pages, MVC, Minimal APIs, controller-based Web APIs, SignalR, gRPC, middleware, dependency injection, configuration, authentication, authorization, testing, performance, deployment, or ASP.NET Core upgrades.",
@@ -29916,45 +32149,6 @@
   "autoria": "unknown"
  },
  {
-  "n": "imagegen",
-  "pt": "Gera ou edita imagens a partir de instruções e referências visuais.",
-  "en": "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas.",
-  "a": "Design",
-  "loc": [
-   {
-    "o": "openai",
-    "r": "skills",
-    "path": "skills/.system/imagegen",
-    "p": ".system",
-    "m": null,
-    "mr": null,
-    "au": "",
-    "co": false,
-    "kind": "unknown",
-    "developer": "",
-    "markets": [],
-    "branch": "main",
-    "credit": "",
-    "flag": "legacy",
-    "scope": "repo",
-    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
-   }
-  ],
-  "pkg": [
-   "pip: openai",
-   "pip: pillow",
-   "uv: openai",
-   "uv: pillow"
-  ],
-  "cmd": [
-   "scripts/image_gen.py"
-  ],
-  "sh": true,
-  "dep": [],
-  "con": [],
-  "autoria": "unknown"
- },
- {
   "n": "plugin-creator",
   "pt": "Cria a estrutura e os arquivos de configuração de um plugin para o Codex.",
   "en": "Create and scaffold plugin directories for Codex with a required `.codex-plugin/plugin.json`, optional plugin folders/files, and baseline placeholders you can edit before publishing or testing. Use when Codex needs to create a new local plugin, add optional plugin structure, or generate or update repo-root `.agents/plugins/marketplace.json` entries for plugin ordering and availability metadata.",
@@ -30025,42 +32219,6 @@
   "autoria": "unknown"
  },
  {
-  "n": "skill-installer",
-  "pt": "Instala skills do catálogo da OpenAI ou de um repositório do GitHub.",
-  "en": "Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (including private repos).",
-  "a": "Skills e plugins",
-  "loc": [
-   {
-    "o": "openai",
-    "r": "skills",
-    "path": "skills/.system/skill-installer",
-    "p": ".system",
-    "m": null,
-    "mr": null,
-    "au": "",
-    "co": false,
-    "kind": "unknown",
-    "developer": "",
-    "markets": [],
-    "branch": "main",
-    "credit": "",
-    "flag": "legacy",
-    "scope": "repo",
-    "notice": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/README.md"
-   }
-  ],
-  "pkg": [],
-  "cmd": [
-   "scripts/github_utils.py",
-   "scripts/install-skill-from-github.py",
-   "scripts/list-skills.py"
-  ],
-  "sh": false,
-  "dep": [],
-  "con": [],
-  "autoria": "unknown"
- },
- {
   "n": "snap-o-network-inspector",
   "pt": "Permite acompanhar o tráfego de rede de aplicativos Android em desenvolvimento.",
   "en": "Inspect Android network captures and intercept HTTP calls with the Snap-O CLI for a selected device/socket. Use for request/response details, websocket events, API response overrides, mock responses, or delays with Python route handlers.",
@@ -30121,6 +32279,211 @@
   "dep": [],
   "con": [],
   "autoria": "openai"
+ },
+ {
+  "n": "commit",
+  "pt": "Prepara um commit com base nas alterações e no contexto da sessão.",
+  "en": "Create a well-formed git commit from current changes using session history for rationale and summary; use when asked to commit, prepare a commit message, or finalize staged work.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "symphony",
+    "path": ".codex/skills/commit",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "debug",
+  "pt": "Investiga execuções interrompidas e falhas no Symphony.",
+  "en": "Investigate stuck runs and execution failures by tracing Symphony and Codex logs with issue/session identifiers; use when runs stall, retry repeatedly, or fail unexpectedly.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "symphony",
+    "path": ".codex/skills/debug",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "land",
+  "pt": "Acompanha verificações e conflitos até a integração de uma alteração.",
+  "en": "Land a PR by monitoring conflicts, resolving them, waiting for checks, and squash-merging when green; use when asked to land, merge, or shepherd a PR to completion.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "symphony",
+    "path": ".codex/skills/land",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "land_watch.py"
+  ],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "linear",
+  "pt": "Consulta e atualiza dados do Linear pelo cliente GraphQL do Symphony.",
+  "en": "Use Symphony's `linear_graphql` client tool for raw Linear GraphQL operations such as comment editing and upload flows.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "symphony",
+    "path": ".codex/skills/linear",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "pull",
+  "pt": "Sincroniza a branch de trabalho com a principal e ajuda a resolver conflitos.",
+  "en": "Pull latest origin/main into the current local branch and resolve merge conflicts (aka update-branch). Use when Codex needs to sync a feature branch with origin, perform a merge-based update (not rebase), and guide conflict resolution best practices.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "symphony",
+    "path": ".codex/skills/pull",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "push",
+  "pt": "Envia a branch ao GitHub e cria ou atualiza o pedido de integração.",
+  "en": "Push current branch changes to origin and create or update the corresponding pull request; use when asked to push, publish updates, or create pull request.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "symphony",
+    "path": ".codex/skills/push",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
+ },
+ {
+  "n": "release",
+  "pt": "Coordena a preparação e a publicação de uma versão do Symphony.",
+  "en": "Cut a Symphony release by bumping the committed version, landing it, tagging the merged commit, and verifying the Burrito release workflow. Use when asked to release, tag, or retag Symphony.",
+  "a": "Desenvolvimento",
+  "loc": [
+   {
+    "o": "openai",
+    "r": "symphony",
+    "path": ".codex/skills/release",
+    "p": "Manutenção",
+    "m": null,
+    "mr": null,
+    "au": "",
+    "co": false,
+    "kind": "unknown",
+    "developer": "",
+    "markets": [],
+    "branch": "main",
+    "credit": ""
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": true,
+  "dep": [],
+  "con": [],
+  "autoria": "unknown"
  },
  {
   "n": "tracevis",

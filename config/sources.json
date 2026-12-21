@@ -104,5 +104,20 @@
         "skills/.curated/vercel-deploy"
       ]
     }
+  ],
+  "projects": [
+    "openai/build-hours",
+    "openai/codex",
+    "openai/jillclimb",
+    "openai/openai-agents-js",
+    "openai/openai-agents-python",
+    "openai/openai-cookbook",
+    "openai/openai-dotnet",
+    "openai/openai-go",
+    "openai/openai-guardrails-js",
+    "openai/openai-guardrails-python",
+    "openai/openai-ruby",
+    "openai/redcard",
+    "openai/symphony"
   ]
 }

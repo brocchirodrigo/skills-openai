@@ -62,7 +62,7 @@ def repo_dir(slug):
     return os.path.join(CACHE, slug.replace("/", "__"))
 
 
-def fetch(slug, do_fetch, seen):
+def fetch(slug, do_fetch, seen, sparse=False):
     """Clona (ou atualiza) um repositório público do GitHub em .cache/."""
     d = repo_dir(slug)
     if slug in seen:
@@ -72,7 +72,8 @@ def fetch(slug, do_fetch, seen):
     if not os.path.isdir(os.path.join(d, ".git")):
         os.makedirs(CACHE, exist_ok=True)
         log(f"clonando {slug}")
-        subprocess.run(["git", "clone", "-q", "--depth", "1", url, d], check=True)
+        options = ["--filter=blob:none", "--sparse"] if sparse else []
+        subprocess.run(["git", "clone", "-q", "--depth", "1", *options, url, d], check=True)
     elif do_fetch:
         log(f"atualizando {slug}")
         subprocess.run(["git", "-C", d, "fetch", "-q", "--depth", "1", "origin"], check=True)
@@ -246,6 +247,24 @@ def discover(cfg, do_fetch):
                 register(slug,prefix,"Exemplo do SDK",collection=True)
             else:
                 register(slug,prefix,slug.split("/")[1] if prefix in (".","skills") else prefix.split("/")[-1],collection=prefix=="skills")
+    for slug in cfg.get("projects", []):
+        if not re.fullmatch(r"openai/[A-Za-z0-9_.-]+", slug):
+            sys.exit("Projeto fora da organização OpenAI: "+slug)
+        base = fetch(slug,do_fetch,seen,sparse=True)
+        paths = subprocess.check_output(["git","-C",base,"ls-tree","-r","--name-only","HEAD"],text=True)
+        roots = sorted({os.path.dirname(f) for f in paths.splitlines()
+                        if f.endswith("/SKILL.md") and "fixtures" not in f.split("/")})
+        if not roots:
+            sys.exit("Nenhuma skill no projeto "+slug)
+        subprocess.run(["git","-C",base,"sparse-checkout","set","--",*roots],check=True)
+        for root in roots:
+            if root.startswith(("examples/","24-api-codex/")) or "/samples/" in root:
+                label = "Exemplo"
+            elif root.startswith((".agents/",".codex/",".github/")):
+                label = "Manutenção"
+            else:
+                label = "Projeto"
+            register(slug,root,label,collection=True)
     branches = {slug: subprocess.check_output(["git","-C",repo_dir(slug),"branch","--show-current"],text=True).strip() for slug in seen}
     for (slug,_),loc in locs.items():
         loc["branch"] = branches[slug]
@@ -395,6 +414,8 @@ def cmd_update(args):
             ls.sort(key=lambda loc: any(original[k]!=loc[k] for k in ("o","r","path")))
         l0 = ls[0]
         area = (prev or {}).get("a") or areas["skill"].get(name) if l0["r"] == "skills" else None
+        if l0["o"]+"/"+l0["r"] in cfg.get("projects", []):
+            area = (prev or {}).get("a") or areas["plugin"].get(l0["r"]+":"+l0["p"])
         if not area:
             area = (prev or {}).get("a") or areas["plugin"].get(f"{l0['r']}:{l0['p']}") or ""
         e = {"n": name, "pt": (prev or {}).get("pt", ""), "en": desc, "a": area,
