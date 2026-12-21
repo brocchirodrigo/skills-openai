@@ -1,4 +1,4 @@
-# Catálogo de skills oficiais da OpenAI
+# Catálogo de skills para Codex e ChatGPT
 
 Este repositório publica, pelo GitHub Pages, um catálogo pesquisável das skills do ecossistema OpenAI (sozinha ou em parceria declarada). Cada skill tem resumo em português, área, links para o GitHub, comando de instalação no Codex e indicação de conectores e comandos que ela usa.
 
@@ -45,7 +45,7 @@ Quando for pedido para atualizar a lista de skills, siga estes passos na ordem.
    O build falha se alguma skill ainda estiver sem `pt` ou sem `a`. Não use `--allow-missing` para publicar.
 5. Confira o resultado antes de commitar:
    1. O total do relatório bate com o esperado e as skills novas aparecem na página.
-   2. Abra o `index.html` no navegador e verifique que não há erro no console, que a busca e os filtros funcionam e que o botão "Usar no Codex" de uma skill nova copia o comando certo.
+   2. Abra o `index.html` no navegador e verifique que não há erro no console, que a busca e os filtros funcionam e que o botão "Copiar para o chat" de uma skill nova copia o comando certo.
    3. Rode `git diff --stat` e confirme que só mudaram `index.html`, `data/` e, se for o caso, `config/areas.json`.
 6. Faça o commit e o push (veja as regras de commit abaixo). O GitHub Pages republica sozinho em um ou dois minutos.
 
@@ -55,11 +55,11 @@ Se o relatório mostrar `removidos`, confirme no GitHub que a skill saiu mesmo d
 
 Estas regras foram decididas pelo dono do repositório. Não mude sem ele pedir.
 
-1. O catálogo inclui as pastas .curated e .system de openai/skills. A curadoria institucional não significa autoria exclusiva de cada arquivo.
-2. Nos plugins de openai/plugins, vale primeiro o autor do marketplace e depois o do manifesto .codex-plugin/plugin.json. O nome OpenAI ou um e-mail de autoria terminado em @openai.com identifica a organização. Entram parcerias declaradas. Projetos só de terceiros ficam de fora.
-3. Na falta de autor, vale o proprietário do marketplace oficial para plugins locais fora de pastas de terceiros. Plugins externos exigem autoria institucional explícita. Plugins locais com autoria declarada também entram fora do marketplace, sem comando de instalação.
-4. A busca usa a pasta distribuída de skills dos plugins e exclui exemplos de teste em fixtures. Nome e descrição idênticos formam uma só entrada, que mantém os links de todas as origens.
-5. Novas fontes oficiais devem ser declaradas em config/sources.json. O filtro de comandos considera scripts e blocos de terminal. Conectores incluem apps e servidores MCP declarados no plugin. A detecção é heurística e não garante a execução de um comando ou a necessidade de um conector.
+1. A coleta inclui os dois manifestos de openai/plugins, as pastas de plugins referenciadas em repositórios externos, os marketplaces adicionais e os pacotes diretos de [config/sources.json](config/sources.json). A coleção openai/skills é legada. Exemplos de teste, outras plataformas e materiais não distribuídos como skills ficam fora da varredura. O catálogo não representa toda a oferta privada ou personalizada do ChatGPT.
+2. Autoria segue, em ordem, o nome em SKILL.md, no marketplace e no manifesto do plugin. Endereço de e-mail, desenvolvedor, nome da pasta e proprietário do repositório não determinam o autor.
+3. As categorias são OpenAI, OpenAI + parceiro (declaração conjunta explícita), Parceiros (autores externos, equipes e comunidade) e Não identificada. Uma origem sem autor pode aproveitar a declaração de outra cópia idêntica. Declarações conflitantes ficam sem classificação. O autor informado pela fonte aparece no catálogo.
+4. Nome e descrição idênticos geram uma entrada com todas as origens. O relatório registra revisões, arquivos, plugins sem skills, quantidades por origem e totais deduplicados. Uma entrada pode pertencer a mais de um repositório.
+5. Antes de publicar uma nova fonte, confira o manifesto, a pasta de distribuição, o autor e as instruções de instalação. No GitHub, pesquise por arquivos marketplace.json em .agents/plugins e por SKILL.md na organização openai. A descoberta de repositórios ainda não cadastrados exige revisão manual.
 
 ## Regras dos resumos em português (`pt`)
 
@@ -98,15 +98,15 @@ Ao mexer em `src/template.html`, mantenha tudo isto funcionando:
 
 1. Cabeçalho de largura total com o título, a linha "Por Rodrigo Brocchi", o texto de apresentação e os contadores (skills, nomes diferentes, áreas, repositórios).
 2. Busca por nome, descrição, área, plugin e nome de conector.
-3. Filtros de área, repositório, autoria ("Só OpenAI" e "OpenAI + parceiro"), conectores ("Com conectores" e "Sem conectores") e comandos ("Roda comandos" e "Não roda comandos"), com a quantidade em cada opção.
+3. Filtros de área, repositório, autoria, conectores ("Com conectores" e "Sem conectores") e comandos ("Roda comandos" e "Não roda comandos"), com a quantidade em cada opção.
 4. Linha de contagem que mostra os filtros ativos e o botão "Limpar filtros".
 5. A página sempre abre sem filtros. Filtros não são guardados no navegador.
 6. Em cada skill:
    1. Nome clicável que copia o nome.
    2. Botão "Acrescentar seleção", que vira "Remover da seleção".
    3. Resumo, chips de repositório e plugin, selo de coautoria, número de conectores e etiqueta "roda comandos".
-   4. Botões "Abrir no navegador" (pasta da skill no GitHub) e "Usar no Codex" (copia os comandos `codex plugin add` e `$skill-installer install`).
-   5. Blocos recolhidos "O que instala e executa", "Como instalar" e "Descrição original (inglês)".
+   4. Botões "Abrir no GitHub" (pasta da skill no GitHub) e "Copiar para o chat" (copia um pedido para o chat, com comandos de instalação separados).
+   5. Blocos recolhidos "O que instala e executa", "Como usar e instalar" e "Descrição original (inglês)".
 7. Seleção guardada no navegador (`localStorage`, chave `selecao-skills-openai`), que continua ao trocar filtros e ao reabrir a página. Abaixo dos contadores ficam a lista separada por vírgulas e os botões "Copiar pedido para o Codex", "Filtrar selecionadas" (vira "Mostrar todas"), "Copiar lista" e "Limpar seleção".
 8. "Filtrar selecionadas" limpa a busca e os filtros e mostra só as selecionadas.
 9. "Copiar pedido para o Codex" gera um texto que manda o Codex baixar cada skill selecionada do GitHub e instalar em `~/.agents/skills/<nome>/`. O texto pede para trazer junto os arquivos referenciados com `../`, instalar o plugin inteiro quando a skill depender de `${CODEX_PLUGIN_ROOT}` e não instalar conectores nem pacotes sem perguntar.

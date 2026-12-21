@@ -8,7 +8,7 @@ Obrigado pelo interesse em melhorar o catálogo. Dá para ajudar de dois jeitos:
 2. Problemas no conteúdo de uma skill (instruções erradas, script que não funciona) devem ser relatados no repositório de origem dela, não aqui. Este repositório cuida só do catálogo.
 3. Use um dos modelos de issue:
    1. **Erro na página:** algo não funciona no site (busca, filtros, botões de copiar, layout no celular).
-   2. **Skill faltando ou incluída por engano:** uma skill da OpenAI que não aparece, ou uma que aparece mas não deveria.
+   2. **Skill faltando ou incluída por engano:** uma skill de uma fonte cadastrada que não aparece, ou uma que aparece mas não deveria.
    3. **Correção de resumo ou área:** o resumo em português está errado ou a skill está na área errada.
    4. **Sugestão de melhoria:** uma ideia nova para a página ou para o script.
 

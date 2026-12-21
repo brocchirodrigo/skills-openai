@@ -1,15 +1,1438 @@
 {
  "data": "2026-12-21",
- "total": 248,
- "nomes_distintos": 242,
- "arquivos_skill": 266,
- "por_repositorio": {
-  "openai/plugins": 208,
-  "openai/skills": 40
+ "total": 703,
+ "autoria": {
+  "partner": 434,
+  "openai": 221,
+  "unknown": 48
  },
- "novos": [],
+ "revisoes": {
+  "CrowdStrike/foundry-skills": "2c1d13c4549a07dbb5c5f7f222fe68014502f467",
+  "CrowdStrike/fusion-skills": "bca4672462490e4f8259bad7cf2aa5815478a339",
+  "aws/agent-toolkit-for-aws": "b3e2fb352afe2884851ff6b7479527d015000af3",
+  "openai/codex-security": "cc2c36e002363dbeee9fea051bacd7605284dcab",
+  "openai/community-plugins": "a90599f63c069bc34bc3898c8c6ac907962a6961",
+  "openai/mcp-extensions": "8ffe0f651cf6118f666f6c3e76904b1d98a86ae9",
+  "openai/openai-cli": "81b7b287971eecf9d3861cbf65202afe44d92a53",
+  "openai/openai-codemod": "b326669bbc5b7e7e5f1355de38b8198a47832b14",
+  "openai/php2shell-checker": "ffcd3fc82e5b404f2a04a95b2805ca7639d530fa",
+  "openai/plugins": "9eb71b6f05d57134d5f7ec35875f9e6bf0338eb4",
+  "openai/skills": "49f948faa9258a0c61caceaf225e179651397431",
+  "openai/snap-o": "9232607778a2133380f4c30875dbfad5abc86a7a",
+  "openai/traces.gl": "69b41b5954288c89e86a8305e6afd7a28de56324",
+  "openai/tunnel-client": "c56b2ff7534acc75354b28616086eebe145e1226",
+  "qodo-ai/qodo-skills": "4784208062947e917d3e39485efe9806f68cb0ac"
+ },
+ "cobertura": {
+  "openai/skills:skills/.curated": {
+   "plugin": ".curated",
+   "arquivos": 39,
+   "marketplaces": []
+  },
+  "openai/skills:skills/.system": {
+   "plugin": ".system",
+   "arquivos": 5,
+   "marketplaces": []
+  },
+  "openai/plugins:plugins/linear": {
+   "plugin": "linear",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/atlassian-rovo": {
+   "plugin": "atlassian-rovo",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/google-calendar": {
+   "plugin": "google-calendar",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/gmail": {
+   "plugin": "gmail",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/slack": {
+   "plugin": "slack",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/teams": {
+   "plugin": "teams",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/sharepoint": {
+   "plugin": "sharepoint",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/outlook-email": {
+   "plugin": "outlook-email",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/outlook-calendar": {
+   "plugin": "outlook-calendar",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/canva": {
+   "plugin": "canva",
+   "arquivos": 8,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/figma": {
+   "plugin": "figma",
+   "arquivos": 12,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/stripe": {
+   "plugin": "stripe",
+   "arquivos": 7,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/vercel": {
+   "plugin": "vercel",
+   "arquivos": 54,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/game-studio": {
+   "plugin": "game-studio",
+   "arquivos": 9,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/superpowers": {
+   "plugin": "superpowers",
+   "arquivos": 14,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/github": {
+   "plugin": "github",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/circleci": {
+   "plugin": "circleci",
+   "arquivos": 4,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/google-drive": {
+   "plugin": "google-drive",
+   "arquivos": 5,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/notion": {
+   "plugin": "notion",
+   "arquivos": 4,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/cloudflare": {
+   "plugin": "cloudflare",
+   "arquivos": 9,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/sentry": {
+   "plugin": "sentry",
+   "arquivos": 1,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/build-ios-apps": {
+   "plugin": "build-ios-apps",
+   "arquivos": 9,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/build-macos-apps": {
+   "plugin": "build-macos-apps",
+   "arquivos": 11,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/build-web-apps": {
+   "plugin": "build-web-apps",
+   "arquivos": 6,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/build-web-data-visualization": {
+   "plugin": "build-web-data-visualization",
+   "arquivos": 18,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/test-android-apps": {
+   "plugin": "test-android-apps",
+   "arquivos": 2,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/life-science-research": {
+   "plugin": "life-science-research",
+   "arquivos": 50,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/zotero": {
+   "plugin": "zotero",
+   "arquivos": 1,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/expo": {
+   "plugin": "expo",
+   "arquivos": 13,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/coderabbit": {
+   "plugin": "coderabbit",
+   "arquivos": 1,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/remotion": {
+   "plugin": "remotion",
+   "arquivos": 12,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/plugin-eval": {
+   "plugin": "plugin-eval",
+   "arquivos": 5,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/granola": {
+   "plugin": "granola",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/monday-com": {
+   "plugin": "monday-com",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/temporal": {
+   "plugin": "temporal",
+   "arquivos": 4,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/hyperframes": {
+   "plugin": "hyperframes",
+   "arquivos": 5,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/supabase": {
+   "plugin": "supabase",
+   "arquivos": 2,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/codex-security": {
+   "plugin": "codex-security",
+   "arquivos": 20,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/twilio-developer-kit": {
+   "plugin": "twilio-developer-kit",
+   "arquivos": 55,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/openai-developers": {
+   "plugin": "openai-developers",
+   "arquivos": 5,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/datadog": {
+   "plugin": "datadog",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/zoom": {
+   "plugin": "zoom",
+   "arquivos": 53,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/mixpanel-headless": {
+   "plugin": "mixpanel-headless",
+   "arquivos": 4,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/airtable": {
+   "plugin": "airtable",
+   "arquivos": 3,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/nvidia": {
+   "plugin": "nvidia",
+   "arquivos": 12,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/posthog": {
+   "plugin": "posthog",
+   "arquivos": 1,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/ngs-analysis": {
+   "plugin": "ngs-analysis",
+   "arquivos": 18,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/shopify": {
+   "plugin": "shopify",
+   "arquivos": 20,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/magicpath": {
+   "plugin": "magicpath",
+   "arquivos": 1,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/openai-ads-conversions": {
+   "plugin": "openai-ads-conversions",
+   "arquivos": 1,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/boltz-api-cli": {
+   "plugin": "boltz-api-cli",
+   "arquivos": 8,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/dropbox": {
+   "plugin": "dropbox",
+   "arquivos": 6,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/product-design": {
+   "plugin": "product-design",
+   "arquivos": 10,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/data-analytics": {
+   "plugin": "data-analytics",
+   "arquivos": 18,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/creative-production": {
+   "plugin": "creative-production",
+   "arquivos": 2,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/public-equity-investing": {
+   "plugin": "public-equity-investing",
+   "arquivos": 23,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/adobe": {
+   "plugin": "adobe",
+   "arquivos": 6,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/lovable": {
+   "plugin": "lovable",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated"
+   ]
+  },
+  "openai/plugins:plugins/clickup": {
+   "plugin": "clickup",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/consensus": {
+   "plugin": "consensus",
+   "arquivos": 0,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/chatcut": {
+   "plugin": "chatcut",
+   "arquivos": 1,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/higgsfield": {
+   "plugin": "higgsfield",
+   "arquivos": 3,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "CrowdStrike/foundry-skills:.": {
+   "plugin": "crowdstrike-falcon-foundry",
+   "arquivos": 14,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "CrowdStrike/fusion-skills:.": {
+   "plugin": "crowdstrike-falcon-fusion",
+   "arquivos": 7,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "qodo-ai/qodo-skills:codex-packages/qodo": {
+   "plugin": "qodo",
+   "arquivos": 5,
+   "marketplaces": [
+    "openai-curated",
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/sofa": {
+   "plugin": "sofa",
+   "arquivos": 3,
+   "marketplaces": [
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/daybreak-red-team": {
+   "plugin": "daybreak-red-team",
+   "arquivos": 5,
+   "marketplaces": [
+    "openai-api-curated"
+   ]
+  },
+  "aws/agent-toolkit-for-aws:plugins/aws-core": {
+   "plugin": "aws-core",
+   "arquivos": 29,
+   "marketplaces": [
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:plugins/defense-factory": {
+   "plugin": "defense-factory",
+   "arquivos": 17,
+   "marketplaces": [
+    "openai-api-curated"
+   ]
+  },
+  "openai/plugins:.agents/skills": {
+   "plugin": ".agents",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/community-plugins:plugins/local-review-workbench": {
+   "plugin": "local-review-workbench",
+   "arquivos": 1,
+   "marketplaces": [
+    "community-plugins"
+   ]
+  },
+  "openai/community-plugins:plugins/grafana-observability": {
+   "plugin": "grafana-observability",
+   "arquivos": 6,
+   "marketplaces": [
+    "community-plugins"
+   ]
+  },
+  "openai/community-plugins:plugins/reviewops-auditor-benchmark": {
+   "plugin": "reviewops-auditor-benchmark",
+   "arquivos": 4,
+   "marketplaces": [
+    "community-plugins"
+   ]
+  },
+  "openai/community-plugins:plugins/react-native-to-swiftui": {
+   "plugin": "react-native-to-swiftui",
+   "arquivos": 4,
+   "marketplaces": [
+    "community-plugins"
+   ]
+  },
+  "openai/community-plugins:plugins/autodesk-fusion": {
+   "plugin": "autodesk-fusion",
+   "arquivos": 8,
+   "marketplaces": [
+    "community-plugins"
+   ]
+  },
+  "openai/community-plugins:plugins/siemens-nx": {
+   "plugin": "siemens-nx",
+   "arquivos": 3,
+   "marketplaces": [
+    "community-plugins"
+   ]
+  },
+  "openai/community-plugins:plugins/physical-engineering": {
+   "plugin": "physical-engineering",
+   "arquivos": 3,
+   "marketplaces": [
+    "community-plugins"
+   ]
+  },
+  "openai/community-plugins:plugins/pcba-engineering": {
+   "plugin": "pcba-engineering",
+   "arquivos": 3,
+   "marketplaces": [
+    "community-plugins"
+   ]
+  },
+  "openai/mcp-extensions:plugins/bits-and-bolts": {
+   "plugin": "bits-and-bolts",
+   "arquivos": 2,
+   "marketplaces": [
+    "mcp-extensions-early-access"
+   ]
+  },
+  "openai/snap-o:.": {
+   "plugin": "snap-o",
+   "arquivos": 2,
+   "marketplaces": [
+    "snap-o"
+   ]
+  },
+  "openai/codex-security:plugins/codex-security": {
+   "plugin": "codex-security",
+   "arquivos": 25,
+   "marketplaces": []
+  },
+  "openai/codex-security:sdk/typescript/docs": {
+   "plugin": "Exemplo do SDK",
+   "arquivos": 3,
+   "marketplaces": []
+  },
+  "openai/codex-security:sdk/typescript/bin": {
+   "plugin": "Exemplo do SDK",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/traces.gl:plugins/tracevis-webmcp": {
+   "plugin": "tracevis-webmcp",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/traces.gl:skills": {
+   "plugin": "traces.gl",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/tunnel-client:plugins/tunnel-mcp": {
+   "plugin": "tunnel-mcp",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/openai-codemod:.": {
+   "plugin": "codemod",
+   "arquivos": 10,
+   "marketplaces": []
+  },
+  "openai/openai-cli:skills": {
+   "plugin": "openai-cli",
+   "arquivos": 1,
+   "marketplaces": []
+  },
+  "openai/php2shell-checker:skills": {
+   "plugin": "php2shell-checker",
+   "arquivos": 2,
+   "marketplaces": []
+  }
+ },
+ "arquivos_por_repositorio": {
+  "openai/skills": 44,
+  "openai/plugins": 562,
+  "CrowdStrike/foundry-skills": 14,
+  "CrowdStrike/fusion-skills": 7,
+  "qodo-ai/qodo-skills": 5,
+  "aws/agent-toolkit-for-aws": 29,
+  "openai/community-plugins": 32,
+  "openai/mcp-extensions": 2,
+  "openai/snap-o": 2,
+  "openai/codex-security": 29,
+  "openai/traces.gl": 2,
+  "openai/tunnel-client": 1,
+  "openai/openai-codemod": 10,
+  "openai/openai-cli": 1,
+  "openai/php2shell-checker": 2
+ },
+ "nomes_distintos": 685,
+ "arquivos_skill": 742,
+ "por_repositorio": {
+  "CrowdStrike/foundry-skills": 14,
+  "CrowdStrike/fusion-skills": 7,
+  "aws/agent-toolkit-for-aws": 29,
+  "openai/plugins": 547,
+  "openai/codex-security": 29,
+  "openai/community-plugins": 32,
+  "openai/mcp-extensions": 2,
+  "openai/openai-cli": 1,
+  "openai/openai-codemod": 10,
+  "openai/php2shell-checker": 2,
+  "openai/skills": 43,
+  "openai/snap-o": 2,
+  "openai/traces.gl": 2,
+  "openai/tunnel-client": 1,
+  "qodo-ai/qodo-skills": 5
+ },
+ "novos": [
+  "ai-agents-development",
+  "api-integrations",
+  "app-audit",
+  "app-upgrades",
+  "collections-development",
+  "debugging-workflows",
+  "development-workflow",
+  "e2e-testing",
+  "functions-development",
+  "functions-falcon-api",
+  "fusion-redirect",
+  "security-patterns",
+  "ui-development",
+  "workflows-development",
+  "authoring",
+  "deployment",
+  "execution",
+  "foundry-redirect",
+  "lookup-files",
+  "setup",
+  "workflows",
+  "amazon-bedrock",
+  "aws-ai-ml",
+  "aws-amplify",
+  "aws-app-monetization",
+  "aws-auth",
+  "aws-billing-and-cost-management",
+  "aws-cdk",
+  "aws-cdk-blocks",
+  "aws-cloudformation",
+  "aws-compute",
+  "aws-containers",
+  "aws-database",
+  "aws-deployment",
+  "aws-emulator",
+  "aws-iam",
+  "aws-investigation",
+  "aws-messaging-and-streaming",
+  "aws-networking",
+  "aws-observability",
+  "aws-sdk-js-v3-usage",
+  "aws-sdk-python-usage",
+  "aws-sdk-swift-usage",
+  "aws-secrets-manager",
+  "aws-security",
+  "aws-serverless",
+  "aws-storage",
+  "aws-well-architected-review",
+  "launch-with-aws",
+  "signing-in-to-aws",
+  "chain-findings",
+  "encryption-pqc-audit",
+  "fix-finding-multipass",
+  "optimize-container",
+  "publish-findings",
+  "security-references",
+  "optimize-container",
+  "dependency-repository",
+  "hosted-multi-pass-patch",
+  "validation-session",
+  "create-fusion-deliverables",
+  "edit-fusion-design",
+  "handoff-fusion-engineering",
+  "inspect-fusion-design",
+  "prepare-fusion-manufacturing",
+  "reconcile-fusion-data",
+  "run-fusion-cloud-recipes",
+  "setup-autodesk-fusion",
+  "analyze-log-signals",
+  "inspect-infrastructure-health",
+  "investigate-application-performance",
+  "monitor-iot-edge",
+  "review-business-kpis",
+  "setup-grafana-observability",
+  "review-local-changes",
+  "prepare-pcba-handoff",
+  "review-pcba-package",
+  "revise-pcba-assembly",
+  "engineer-subsystem",
+  "prepare-engineering-handoff",
+  "verify-engineering-design",
+  "audit-ios-readiness",
+  "plan-react-native-port",
+  "port-react-native-slice",
+  "verify-swiftui-parity",
+  "audit-review-eval-validity",
+  "benchmark-review-configs",
+  "normalize-review-runs",
+  "recommend-review-reference-architecture",
+  "modify-nx-design",
+  "use-nx",
+  "verify-nx-design",
+  "bits-and-bolts",
+  "onboarding",
+  "openai-cli",
+  "assess",
+  "behaviors",
+  "brief",
+  "codemod",
+  "initialize",
+  "preflight",
+  "status",
+  "transform",
+  "verify-target",
+  "workflow",
+  "phpcheck-server",
+  "phpcheck-url",
+  "plugin-creator",
+  "adobe-batch-edit-photos",
+  "adobe-create-mockups",
+  "adobe-create-social-variations",
+  "adobe-design-from-template",
+  "adobe-edit-quick-cut",
+  "adobe-retouch-portraits",
+  "airtable-cli",
+  "airtable-filters",
+  "airtable-overview",
+  "boltz-check-status",
+  "boltz-cli-setup",
+  "boltz-protein-design",
+  "boltz-protein-screen",
+  "boltz-small-molecule-adme",
+  "boltz-small-molecule-design",
+  "boltz-small-molecule-screen",
+  "boltz-structure-and-binding",
+  "canva-brand-check",
+  "canva-branded-presentation",
+  "canva-bulk-create",
+  "canva-design-feedback",
+  "canva-edit-design",
+  "canva-implement-feedback",
+  "canva-resize-for-social-media",
+  "canva-translate-design",
+  "connect-chatcut-desktop",
+  "circleci-builds",
+  "chunk",
+  "circleci-cli",
+  "circleci-config",
+  "agents-sdk",
+  "building-ai-agent-on-cloudflare",
+  "building-mcp-server-on-cloudflare",
+  "cloudflare",
+  "durable-objects",
+  "sandbox-sdk",
+  "web-perf",
+  "workers-best-practices",
+  "wrangler",
+  "code-review",
+  "analyze-data-quality",
+  "build-dashboard",
+  "build-report",
+  "report-to-google-doc",
+  "report-to-google-slides",
+  "report-to-pdf",
+  "create-data-context",
+  "design-kpis",
+  "gather-business-context",
+  "index",
+  "jupyter-notebooks",
+  "kpi-reporting",
+  "market-sizing",
+  "metric-diagnostics",
+  "product-business-analysis",
+  "publish-artifact-to-sites",
+  "validate-data",
+  "visualize-data",
+  "clean-up-dropbox-content",
+  "collect-files-with-request",
+  "find-dropbox-content",
+  "inspect-dropbox-file",
+  "organize-dropbox-folder",
+  "share-dropbox-content",
+  "building-native-ui",
+  "codex-expo-run-actions",
+  "expo-api-routes",
+  "expo-cicd-workflows",
+  "expo-deployment",
+  "expo-dev-client",
+  "expo-module",
+  "expo-tailwind-setup",
+  "expo-ui-jetpack-compose",
+  "expo-ui-swift-ui",
+  "native-data-fetching",
+  "upgrading-expo",
+  "use-dom",
+  "figma-code-connect",
+  "figma-create-new-file",
+  "figma-design-to-code",
+  "figma-generate-design",
+  "figma-generate-diagram",
+  "figma-generate-library",
+  "figma-implement-motion",
+  "figma-swiftui",
+  "figma-use-figjam",
+  "figma-use-motion",
+  "figma-use-slides",
+  "faceless-channel",
+  "narrator",
+  "subtitles",
+  "gsap",
+  "hyperframes",
+  "hyperframes-cli",
+  "hyperframes-registry",
+  "website-to-hyperframes",
+  "magicpath",
+  "dashboard-expert",
+  "mixpanel-auth",
+  "mixpanelyst",
+  "mixpanel-headless-setup",
+  "aiq-deploy",
+  "aiq-research",
+  "cuopt-user-rules",
+  "dynamo-interconnect-check",
+  "dynamo-router-starter",
+  "nemoclaw-user-get-started",
+  "nvidia-skill-finder",
+  "omniverse-cad-to-simready",
+  "omniverse-realtime-viewer",
+  "omniverse-usd-performance-tuning",
+  "physical-ai-infrastructure-setup-and-resilient-scaling",
+  "physical-ai-neural-reconstruction",
+  "posthog",
+  "remotion-best-practices",
+  "remotion-captions",
+  "remotion-create",
+  "remotion-docs",
+  "remotion-interactivity",
+  "remotion-maps",
+  "remotion-markup",
+  "remotion-multimedia",
+  "remotion-render",
+  "remotion-saas",
+  "remotion-studio",
+  "remotion-upgrade",
+  "shopify-admin",
+  "shopify-app-store-review",
+  "shopify-custom-data",
+  "shopify-customer",
+  "shopify-dev",
+  "shopify-functions",
+  "shopify-hydrogen",
+  "shopify-liquid",
+  "shopify-onboarding-dev",
+  "shopify-onboarding-merchant",
+  "shopify-partner",
+  "shopify-payments-apps",
+  "shopify-polaris-admin-extensions",
+  "shopify-polaris-app-home",
+  "shopify-polaris-checkout-extensions",
+  "shopify-polaris-customer-account-extensions",
+  "shopify-pos-ui",
+  "shopify-storefront-graphql",
+  "shopify-use-shopify-cli",
+  "ucp",
+  "sofa",
+  "sofa-contribute",
+  "sofa-status",
+  "connect-recommend",
+  "stripe-apps",
+  "stripe-best-practices",
+  "stripe-directory",
+  "stripe-docs",
+  "stripe-projects",
+  "upgrade-stripe",
+  "supabase",
+  "brainstorming",
+  "dispatching-parallel-agents",
+  "executing-plans",
+  "finishing-a-development-branch",
+  "receiving-code-review",
+  "requesting-code-review",
+  "subagent-driven-development",
+  "systematic-debugging",
+  "test-driven-development",
+  "using-git-worktrees",
+  "using-superpowers",
+  "verification-before-completion",
+  "writing-plans",
+  "writing-skills",
+  "temporal-cloud-setup",
+  "temporal-developer",
+  "temporal-ops",
+  "temporal-serverless",
+  "twilio-account-setup",
+  "twilio-agent-augmentation-architect",
+  "twilio-agent-connect",
+  "twilio-ai-agent-architect",
+  "twilio-call-recordings",
+  "twilio-cli-reference",
+  "twilio-compliance-onboarding",
+  "twilio-compliance-traffic",
+  "twilio-conference-calls",
+  "twilio-content-template-builder",
+  "conversation-intelligence",
+  "twilio-conversation-orchestrator",
+  "twilio-conversations-classic-api",
+  "twilio-customer-memory",
+  "twilio-customer-support-architect",
+  "twilio-debugging-observability",
+  "twilio-email-deliverability-advisor",
+  "twilio-email-send",
+  "twilio-enterprise-knowledge",
+  "twilio-iam-auth-setup",
+  "twilio-identity-verification-advisor",
+  "twilio-lookup-phone-intelligence",
+  "twilio-marketing-promotions-advisor",
+  "twilio-messaging-channel-advisor",
+  "twilio-messaging-overview",
+  "twilio-messaging-services",
+  "twilio-messaging-webhooks",
+  "twilio-notifications-alerts-advisor",
+  "twilio-numbers-senders",
+  "twilio-organizations-setup",
+  "twilio-rcs-messaging",
+  "twilio-regulatory-compliance-bundles",
+  "twilio-reliability-patterns",
+  "twilio-security-api-auth",
+  "twilio-security-compliance-hipaa",
+  "twilio-security-hardening",
+  "twilio-send-message",
+  "twilio-sendgrid-account-setup",
+  "twilio-sendgrid-deliverability-advisor",
+  "twilio-sendgrid-email-send",
+  "twilio-sendgrid-email-settings",
+  "twilio-sendgrid-engagement-quality",
+  "twilio-sendgrid-inbound-parse",
+  "twilio-sendgrid-suppressions",
+  "twilio-sendgrid-webhooks",
+  "twilio-isv-sms-best-practices",
+  "twilio-sms-send-message",
+  "twilio-taskrouter-routing",
+  "twilio-verify-send-otp",
+  "twilio-voice-conversation-relay",
+  "twilio-voice-outbound-calls",
+  "twilio-voice-twiml",
+  "twilio-webhook-architecture",
+  "twilio-whatsapp-manage-senders",
+  "twilio-whatsapp-send-message",
+  "agent-browser",
+  "agent-browser-verify",
+  "ai-elements",
+  "ai-gateway",
+  "ai-generation-persistence",
+  "ai-sdk",
+  "auth",
+  "bootstrap",
+  "cdn-caching",
+  "chat-sdk",
+  "cms",
+  "cron-jobs",
+  "deployments-cicd",
+  "email",
+  "env-vars",
+  "eve",
+  "geist",
+  "geistdocs",
+  "investigation-mode",
+  "json-render",
+  "knowledge-update",
+  "marketplace",
+  "micro",
+  "microfrontends",
+  "ncc",
+  "next-cache-components",
+  "next-forge",
+  "next-upgrade",
+  "nextjs",
+  "observability",
+  "payments",
+  "react-best-practices",
+  "routing-middleware",
+  "runtime-cache",
+  "satori",
+  "shadcn",
+  "sign-in-with-vercel",
+  "swr",
+  "turbopack",
+  "turborepo",
+  "v0-dev",
+  "vercel-agent",
+  "vercel-api",
+  "vercel-cli",
+  "vercel-connect",
+  "vercel-firewall",
+  "vercel-flags",
+  "vercel-functions",
+  "vercel-queues",
+  "vercel-sandbox",
+  "vercel-services",
+  "vercel-storage",
+  "verification",
+  "workflow",
+  "build-zoom-bot",
+  "build-zoom-meeting-app",
+  "choose-zoom-approach",
+  "zoom-cobrowse-sdk",
+  "build-zoom-contact-center-app",
+  "zoom-contact-center-android",
+  "zoom-contact-center-ios",
+  "zoom-contact-center-web",
+  "debug-zoom",
+  "debug-zoom-integration",
+  "zoom-general",
+  "build-zoom-meeting-sdk-app",
+  "zoom-meeting-sdk-android",
+  "zoom-meeting-sdk-electron",
+  "zoom-meeting-sdk-ios",
+  "zoom-meeting-sdk-linux",
+  "zoom-meeting-sdk-macos",
+  "zoom-meeting-sdk-react-native",
+  "zoom-meeting-sdk-unreal",
+  "zoom-meeting-sdk-web",
+  "zoom-meeting-sdk-web-client-view",
+  "zoom-meeting-sdk-web-component-view",
+  "zoom-meeting-sdk-windows",
+  "zoom-oauth",
+  "build-zoom-phone-integration",
+  "plan-zoom-integration",
+  "plan-zoom-product",
+  "probe-sdk",
+  "build-zoom-rest-api-app",
+  "rivet-sdk",
+  "zoom-rtms",
+  "scribe",
+  "setup-zoom-oauth",
+  "start",
+  "build-zoom-team-chat-app",
+  "ui-toolkit",
+  "build-zoom-video-sdk-app",
+  "zoom-video-sdk-android",
+  "zoom-video-sdk-flutter",
+  "zoom-video-sdk-ios",
+  "zoom-video-sdk-linux",
+  "zoom-video-sdk-macos",
+  "zoom-video-sdk-react-native",
+  "zoom-video-sdk-unity",
+  "zoom-video-sdk-web",
+  "zoom-video-sdk-windows",
+  "build-zoom-virtual-agent",
+  "zoom-virtual-agent-android",
+  "zoom-virtual-agent-ios",
+  "zoom-virtual-agent-web",
+  "setup-zoom-webhooks",
+  "setup-zoom-websockets",
+  "zoom-apps-sdk",
+  "snap-o-network-inspector",
+  "snap-o-tweaks",
+  "tracevis",
+  "tracevis-dev",
+  "tunnel-mcp",
+  "qodo-codebase-wisdom",
+  "qodo-review",
+  "qodo-review-notes",
+  "qodo-review-resolver",
+  "qodo-setup"
+ ],
  "descricao_mudou": [],
  "removidos": [],
  "sem_resumo": [],
- "sem_area": []
+ "sem_area": [],
+ "autoria_ou_metadados_atualizados": [
+  "assess-patch-risk",
+  "attack-path-analysis",
+  "check-skills",
+  "cloud-findings",
+  "deep-security-scan",
+  "define-security-policy",
+  "finding-discovery",
+  "fix-finding",
+  "propose-security-hardening",
+  "resolve-dependency-alert",
+  "security-diff-scan",
+  "security-scan",
+  "threat-model",
+  "threat-model-visualize",
+  "track-findings",
+  "triage-finding",
+  "validation",
+  "verify-fix",
+  "vulnerability-writeup",
+  "ios-app-intents",
+  "ios-debugger-agent",
+  "ios-ettrace-performance",
+  "ios-memgraph-leaks",
+  "ios-simulator-browser",
+  "swiftui-liquid-glass",
+  "swiftui-performance-audit",
+  "swiftui-ui-patterns",
+  "swiftui-view-refactor",
+  "appkit-interop",
+  "build-run-debug",
+  "liquid-glass",
+  "packaging-notarization",
+  "signing-entitlements",
+  "swiftpm-macos",
+  "swiftui-patterns",
+  "telemetry",
+  "test-triage",
+  "view-refactor",
+  "window-management",
+  "frontend-app-builder",
+  "frontend-testing-debugging",
+  "react-best-practices",
+  "shadcn",
+  "stripe-best-practices",
+  "supabase-postgres-best-practices",
+  "accessibility-and-inclusive-visualization",
+  "canvas2d-data-visualization",
+  "d3-data-visualization",
+  "dashboards-and-real-time-visualization",
+  "data-visualization",
+  "gantt-chart-visualization",
+  "geospatial-and-cartographic-visualization",
+  "grammar-of-graphics-and-declarative-visualization",
+  "node-link-and-diagram-layout",
+  "react-and-nextjs-data-visualization",
+  "reports-pdfs-and-slide-automation",
+  "scrollytelling-and-parallax-data-visualization",
+  "statistical-and-uncertainty-visualization",
+  "testing-data-visualizations",
+  "threejs-data-visualization",
+  "typescript-data-visualization-engineering",
+  "uml-and-software-architecture-visualization",
+  "visualization-strategy-and-critique",
+  "publish-findings",
+  "intake",
+  "produce",
+  "csr-hosted-assessment",
+  "csr-prepare-campaign",
+  "csr-run-campaign",
+  "csr-support-bundle",
+  "csr-view-saved-run",
+  "define-security-policy",
+  "propose-security-hardening",
+  "vulnerability-writeup",
+  "figma-use",
+  "game-playtest",
+  "game-studio",
+  "game-ui-frontend",
+  "phaser-2d-game",
+  "react-three-fiber-game",
+  "sprite-pipeline",
+  "three-webgl-game",
+  "web-3d-asset-pipeline",
+  "web-game-foundations",
+  "google-docs",
+  "google-drive",
+  "google-drive-comments",
+  "google-sheets",
+  "google-slides",
+  "alphafold-skill",
+  "bgee-skill",
+  "bindingdb-skill",
+  "biobankjapan-phewas-skill",
+  "biorxiv-skill",
+  "biostudies-arrayexpress-skill",
+  "cbioportal-skill",
+  "cellxgene-skill",
+  "chebi-skill",
+  "chembl-skill",
+  "civic-skill",
+  "clinicaltrials-skill",
+  "clinvar-variation-skill",
+  "efo-ontology-skill",
+  "encode-skill",
+  "ensembl-skill",
+  "epigraphdb-skill",
+  "eqtl-catalogue-skill",
+  "eva-skill",
+  "finngen-phewas-skill",
+  "genebass-gene-burden-skill",
+  "gnomad-graphql-skill",
+  "gtex-eqtl-skill",
+  "gwas-catalog-skill",
+  "hmdb-skill",
+  "human-protein-atlas-skill",
+  "ipd-skill",
+  "locus-to-gene-mapper-skill",
+  "metabolights-skill",
+  "mgnify-skill",
+  "ncbi-blast-skill",
+  "ncbi-clinicaltables-skill",
+  "ncbi-datasets-skill",
+  "ncbi-entrez-skill",
+  "ncbi-pmc-skill",
+  "opentargets-skill",
+  "pharmgkb-skill",
+  "pride-skill",
+  "proteomexchange-skill",
+  "pubchem-pug-skill",
+  "quickgo-skill",
+  "rcsb-pdb-skill",
+  "reactome-skill",
+  "research-router-skill",
+  "rhea-skill",
+  "rnacentral-skill",
+  "string-skill",
+  "tpmi-phewas-skill",
+  "ukb-topmed-phewas-skill",
+  "uniprot-skill",
+  "ngs-amplicon-microbiome",
+  "ngs-analysis-router",
+  "ngs-atacseq-peaks-qc",
+  "ngs-bcl-to-fastq",
+  "ngs-bulk-rnaseq",
+  "ngs-bulk-rnaseq-counts-qc",
+  "ngs-bulk-rnaseq-differential-expression",
+  "ngs-chip-cutrun-peaks-qc",
+  "ngs-dna-germline-variants",
+  "ngs-dna-somatic-variants",
+  "ngs-dna-umi-panel-variants",
+  "ngs-dna-variant-calling",
+  "ngs-epigenomics-peaks",
+  "ngs-fastq-qc",
+  "ngs-runtime-env",
+  "ngs-scrna-seq",
+  "ngs-shotgun-metagenomics",
+  "scrna-seq-qc",
+  "notion-knowledge-capture",
+  "notion-meeting-intelligence",
+  "notion-research-documentation",
+  "notion-spec-to-implementation",
+  "openai-ads-conversions-setup",
+  "agents-sdk",
+  "build-chatgpt-app",
+  "chatgpt-app-submission",
+  "openai-api-troubleshooting",
+  "openai-platform-api-key",
+  "evaluate-plugin",
+  "evaluate-skill",
+  "improve-skill",
+  "metric-pack-designer",
+  "plugin-eval",
+  "audit",
+  "design-qa",
+  "get-context",
+  "ideate",
+  "image-to-code",
+  "index",
+  "research",
+  "share",
+  "url-to-code",
+  "user-context",
+  "catalyst-calendar",
+  "company-tearsheet",
+  "comps-valuation",
+  "dcf-model-builder",
+  "deck-report-qc",
+  "earnings-deep-dive",
+  "earnings-preview",
+  "economic-impact-report",
+  "equity-model-update",
+  "event-driven-analyzer",
+  "financials-normalizer",
+  "idea-generation",
+  "initiating-coverage",
+  "long-short-pitch",
+  "meeting-prep",
+  "memo-builder",
+  "model-audit-tieout",
+  "portfolio-risk-management",
+  "public-equity-investing",
+  "scenario-sensitivity-generator",
+  "thesis-tracker",
+  "three-statement-model-builder",
+  "user-context",
+  "sentry",
+  "android-emulator-qa",
+  "android-performance",
+  "Zotero",
+  "aspnet-core",
+  "chatgpt-apps",
+  "cli-creator",
+  "cloudflare-deploy",
+  "define-goal",
+  "figma",
+  "figma-code-connect-components",
+  "figma-create-design-system-rules",
+  "figma-create-new-file",
+  "figma-generate-design",
+  "figma-generate-library",
+  "figma-implement-design",
+  "gh-address-comments",
+  "gh-fix-ci",
+  "hatch-pet",
+  "jupyter-notebook",
+  "linear",
+  "migrate-to-codex",
+  "netlify-deploy",
+  "notion-meeting-intelligence",
+  "openai-docs",
+  "pdf",
+  "playwright",
+  "playwright-interactive",
+  "render-deploy",
+  "screenshot",
+  "security-best-practices",
+  "security-ownership-map",
+  "security-threat-model",
+  "sentry",
+  "speech",
+  "transcribe",
+  "vercel-deploy",
+  "winui-app",
+  "yeet",
+  "imagegen",
+  "plugin-creator",
+  "skill-creator",
+  "skill-installer"
+ ]
 }

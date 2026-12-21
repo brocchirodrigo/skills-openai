@@ -83,7 +83,7 @@ def fetch(slug, do_fetch, seen):
 def slug_from_url(url):
     p = urllib.parse.urlparse(url)
     parts = p.path.strip("/").removesuffix(".git").split("/")
-    return "/".join(parts[:2]) if p.netloc.endswith("github.com") and len(parts) >= 2 else None
+    return "/".join(parts[:2]) if p.netloc == "github.com" and len(parts) >= 2 else None
 
 
 # ---------- parsing ----------
@@ -94,29 +94,24 @@ def frontmatter(path):
     if not m:
         return {}
     block = m.group(1)
-    try:
-        import yaml  # opcional
-        data = yaml.safe_load(block)
-        if isinstance(data, dict):
-            return data
-    except Exception:
-        pass
-    out, key, buf, mode = {}, None, [], None
-    for line in block.split("\n"):
-        km = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
-        if km and not line.startswith(" "):
-            if key and mode:
-                out[key] = " ".join(x.strip() for x in buf).strip()
-            key, val = km.group(1), km.group(2).strip()
-            if val in (">", "|", ">-", "|-"):
-                mode, buf = "block", []
-            else:
-                mode = None
-                out[key] = val.strip("'\"")
-        elif mode == "block":
-            buf.append(line)
-    if key and mode:
-        out[key] = " ".join(x.strip() for x in buf).strip()
+    out = {}
+    for key in ("name","description","author"):
+        match = re.search(r"(?m)^"+key+r":[ \t]*([^\n]*(?:\n(?:[ \t]+[^\n]*|(?=\n)))*)",block)
+        if not match:
+            continue
+        raw = re.sub(r"^[>|][-+]?\n", "", match[1]).strip()
+        if raw.startswith('"') and raw.endswith('"'):
+            try:
+                raw = json.loads(" ".join(raw.splitlines()))
+            except ValueError:
+                raw = raw[1:-1]
+        elif raw.startswith("'") and raw.endswith("'"):
+            raw = raw[1:-1].replace("''","'")
+        out[key] = raw
+    if not out.get("author"):
+        nested = re.search(r"(?m)^metadata:\s*\n(?:[ \t][^\n]*\n)*?[ \t]+author:[ \t]*(.+)$",block)
+        if nested:
+            out["author"] = nested[1].strip().strip(chr(34)+chr(39))
     return out
 
 
@@ -129,12 +124,12 @@ def author_of(obj):
     return "", ""
 
 
-def is_openai(name, email=""):
-    return "openai" in (name or "").lower() or (email or "").lower().endswith("@openai.com")
-
-
-def is_coauthored(author):
-    return bool(re.search(r"[/&+,]| and | e ", author or ""))
+def classification(author):
+    if not author:
+        return "unknown"
+    parts = [a.strip().lower() for a in re.split(r"\s*(?:[/&+;]| and | e | with | x )\s*", author, flags=re.I)]
+    official = [a in {"openai", "openai codex", "openai fde", "openai inc.", "openai, inc."} for a in parts]
+    return ("openai" if all(official) else "joint") if any(official) else "partner"
 
 
 def load_json(path, default=None):
@@ -157,85 +152,93 @@ def skill_dirs(base, rel):
 # ---------- discovery ----------
 
 def discover(cfg, do_fetch):
-    seen = set()
-    third = re.compile(r"(^|/)(" + "|".join(map(re.escape, cfg["third_party_dirs"])) + r")(/|$)")
-    locs = {}  # (owner, repo, skill_path) -> loc
-
-    def add(owner, repo, base, plugin_rel, sdir, plugin, market, market_repo, author):
-        key = (owner, repo, sdir)
-        loc = {"o": owner, "r": repo, "path": sdir, "p": plugin, "m": market, "mr": market_repo,
-               "au": author, "co": is_coauthored(author), "_base": base, "_plugin_dir": plugin_rel}
-        old = locs.get(key)
-        same_repo = market_repo == f"{owner}/{repo}"
-        if old is None or (same_repo and old["mr"] != f"{owner}/{repo}") or (old["m"] is None and market):
-            locs[key] = loc
-
-    for slug in cfg["marketplaces"]:
-        d = fetch(slug, do_fetch, seen)
+    seen, locs, audit = set(), {}, {}
+    def register(slug, prefix, plugin, market=None, parent=None, meta=None, collection=False):
+        if not re.fullmatch(r"[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+", slug):
+            sys.exit("Origem inválida")
+        base = fetch(slug, do_fetch, seen)
+        prefix = os.path.normpath(prefix)
+        if os.path.isabs(prefix) or ".." in prefix.split(os.sep):
+            sys.exit("Caminho inválido em " + slug)
+        dest = os.path.normpath(os.path.join(base, prefix))
+        if not os.path.isdir(dest) or os.path.realpath(dest) != dest:
+            sys.exit("Pasta inválida: " + dest)
         owner, repo = slug.split("/")
-        covered = set()
-        if slug == "openai/skills":
-            for group in (".curated", ".system"):
-                for sd in skill_dirs(d, "skills/" + group):
-                    if not third.search(sd):
-                        add(owner, repo, d, sd, sd, group, "skills", slug, "OpenAI")
+        manifest = load_json(os.path.join(dest, ".codex-plugin", "plugin.json"), {})
+        if not market and not collection:
+            plugin = manifest.get("name") or plugin
+        who = author_of(meta)[0] or author_of(manifest)[0]
+        developer = manifest.get("interface", {}).get("developerName", "")
+        author = re.sub(r"<[^>]+>", "", who).strip()
+        if "@" in author:
+            author = ""
+        kind = classification(author)
+        roots = manifest.get("skills") or "skills"
+        if isinstance(roots, str):
+            roots = [roots]
+        dirs = [prefix] if collection else [os.path.normpath(os.path.join(prefix, r)) for r in roots]
+        key = slug + ":" + prefix
+        if key not in audit:
+            audit[key] = {"plugin": plugin, "arquivos": 0, "marketplaces": []}
+        if market:
+            audit[key]["marketplaces"].append(market)
+        for directory in dirs:
+            if os.path.commonpath([dest, os.path.realpath(os.path.join(base,directory))]) != dest:
+                sys.exit("Pasta de skills inválida em " + key)
+            for sd in skill_dirs(base, directory):
+                if "fixtures" in sd.split("/") or os.path.islink(os.path.join(base,sd,"SKILL.md")):
+                    continue
+                identity = (slug, sd)
+                if identity in locs:
+                    if market and market not in locs[identity]["markets"]:
+                        locs[identity]["markets"].append(market)
+                    continue
+                audit[key]["arquivos"] += 1
+                locs[identity] = dict(o=owner,r=repo,path=sd,p=plugin,m=market,mr=parent,
+                    au=author,co=kind=="joint",kind=kind,developer=developer,markets=[market] if market else [],
+                    _base=base,_plugin_dir=prefix if not collection else sd)
+    for slug in cfg["marketplaces"]:
+        base = fetch(slug, do_fetch, seen)
+        if slug=="openai/skills":
+            for group in sorted(os.listdir(os.path.join(base,"skills"))):
+                if os.path.isdir(os.path.join(base,"skills",group)):
+                    register(slug,"skills/"+group,group,collection=True)
             continue
-        mk = load_json(os.path.join(d, ".agents", "plugins", "marketplace.json"))
-        if not mk:
-            sys.exit("Marketplace ausente em " + slug)
-        api = load_json(os.path.join(d, ".agents", "plugins", "api_marketplace.json"), {})
-        known = {p["name"] for p in mk["plugins"]}
-        mk["plugins"].extend(p for p in api.get("plugins", []) if p["name"] not in known)
-        on, oe = author_of({"author": mk.get("owner", {})})
-        owner_official = is_openai(on, oe) or (not on and not oe and owner == "openai")
-        for pl in mk.get("plugins", []):
-            src = pl.get("source")
-            if isinstance(src, dict) and src.get("source") == "local":
-                src = src["path"]
-            if isinstance(src, str):
-                po, pr, base, prel = owner, repo, d, os.path.normpath(src)
-            elif isinstance(src, dict):
-                ext = src.get("url") or (f"https://github.com/{src['repo']}" if src.get("repo") else None)
-                ext_slug = slug_from_url(ext) if ext else None
-                if not ext_slug:
-                    continue
-                po, pr = ext_slug.split("/")
-                base, prel = None, os.path.normpath(src.get("path", "."))
+        covered = set()
+        for file in (cfg["manifests"] if slug=="openai/plugins" else ["marketplace.json"]):
+            market = load_json(os.path.join(base,".agents","plugins",file))
+            if not market:
+                sys.exit("Manifesto ausente: "+file)
+            for item in market["plugins"]:
+                src = item["source"]
+                if isinstance(src,str):
+                    src={"source":"local","path":src}
+                path = os.path.normpath(src.get("path","."))
+                if src["source"]=="local":
+                    target=slug
+                    covered.add(path)
+                else:
+                    target=slug_from_url(src.get("url","")) or src.get("repo")
+                    if not target:
+                        sys.exit("Verifique a origem de "+item["name"])
+                register(target,path,item["name"],market["name"],slug,item)
+        for name in sorted(os.listdir(os.path.join(base,"plugins"))) if os.path.isdir(os.path.join(base,"plugins")) else []:
+            path="plugins/"+name
+            if path not in covered and os.path.isdir(os.path.join(base,path,"skills")):
+                register(slug,path,name)
+        if os.path.isdir(os.path.join(base,".agents","skills")):
+            register(slug,".agents/skills",".agents",collection=True)
+    for slug, prefixes in cfg["direct"].items():
+        for prefix in prefixes:
+            if prefix.startswith("sdk/"):
+                register(slug,prefix,"Exemplo do SDK",collection=True)
             else:
-                continue
-            name, email = author_of(pl)
-            if not name and not email and base is None and ext_slug.startswith("openai/"):
-                base = fetch(ext_slug, do_fetch, seen)
-            if not name and not email and base:
-                name, email = author_of(load_json(os.path.join(base, prel, ".codex-plugin", "plugin.json"), {}))
-            if not name and not email and isinstance(src, str) and not third.search(prel) and owner_official:
-                name = "OpenAI"
-            if not is_openai(name, email):
-                continue
-            if base is None:
-                base = fetch(f"{po}/{pr}", do_fetch, seen)
-                if not name:
-                    name, _ = author_of(load_json(os.path.join(base, prel, ".codex-plugin", "plugin.json"), {}))
-            dirs = ([os.path.normpath(os.path.join(prel, x)) for x in pl["skills"]] if pl.get("skills")
-                    else skill_dirs(base, os.path.join(prel, "skills")))
-            for sd in dirs:
-                if os.path.exists(os.path.join(base, sd, "SKILL.md")):
-                    add(po, pr, base, prel, sd, pl["name"], mk.get("name"), slug, name)
-            covered.add(prel)
-        # plugins da OpenAI que existem no repositório mas não estão em nenhum marketplace
-        for dp, dn, fn in os.walk(d):
-            dn[:] = [x for x in sorted(dn) if x not in (".git", "node_modules")]
-            if os.path.basename(dp) == ".codex-plugin" and "plugin.json" in fn:
-                prel = os.path.normpath(os.path.relpath(os.path.dirname(dp), d))
-                if prel in covered or "fixtures" in prel.split(os.sep):
-                    continue
-                pj = load_json(os.path.join(dp, "plugin.json"), {})
-                name, email = author_of(pj)
-                if not is_openai(name, email):
-                    continue
-                for sd in skill_dirs(d, os.path.join(prel, "skills")):
-                    if (owner, repo, sd) not in locs:
-                        add(owner, repo, d, prel, sd, pj.get("name", os.path.basename(prel)), None, None, name)
+                register(slug,prefix,slug.split("/")[1] if prefix in (".","skills") else prefix.split("/")[-1],collection=prefix=="skills")
+    branches = {slug: subprocess.check_output(["git","-C",repo_dir(slug),"branch","--show-current"],text=True).strip() for slug in seen}
+    for (slug,_),loc in locs.items():
+        loc["branch"] = branches[slug]
+    cfg["_audit"] = audit
+    cfg["_refs"] = {slug: subprocess.check_output(["git","-C",repo_dir(slug),"rev-parse","HEAD"],text=True).strip() for slug in sorted(seen)}
     return list(locs.values())
 
 
@@ -330,6 +333,14 @@ def cmd_update(args):
     groups = collections.OrderedDict()
     for loc in sorted(locs, key=lambda l: (l["o"], l["r"], l["path"])):
         fm = frontmatter(os.path.join(loc["_base"], loc["path"], "SKILL.md"))
+        declared = re.sub(r"<[^>]*>", "", fm.get("author","")).strip()
+        if declared and "@" not in declared:
+            loc["au"] = declared
+            loc["kind"] = classification(declared)
+            loc["co"] = loc["kind"]=="joint"
+            loc["credit"] = "SKILL.md"
+        else:
+            loc["credit"] = "plugin" if loc["au"] else ""
         name = str(fm.get("name") or os.path.basename(loc["path"])).strip()
         desc = " ".join(str(fm.get("description", "")).split())
         groups.setdefault((name, desc), []).append(loc)
@@ -350,12 +361,17 @@ def cmd_update(args):
             have = {c["k"] for c in sc["con"]}
             sc["con"] += [c for c in s["con"] if c["k"] not in have]
         prev = next((old_by_loc[k] for k in ((l["o"], l["r"], l["path"]) for l in ls) if k in old_by_loc), None)
+        if prev:
+            original = prev["loc"][0]
+            ls.sort(key=lambda loc: any(original[k]!=loc[k] for k in ("o","r","path")))
         l0 = ls[0]
         area = (prev or {}).get("a") or areas["skill"].get(name) if l0["r"] == "skills" else None
         if not area:
             area = (prev or {}).get("a") or areas["plugin"].get(f"{l0['r']}:{l0['p']}") or ""
         e = {"n": name, "pt": (prev or {}).get("pt", ""), "en": desc, "a": area,
              "loc": [{k: v for k, v in l.items() if not k.startswith("_")} for l in ls], **sc}
+        kinds = {l["kind"] for l in ls} - {"unknown"}
+        e["autoria"] = next(iter(kinds)) if len(kinds)==1 else "unknown"
         if prev is None:
             e["status"] = "novo"
             novos.append(name)
@@ -363,8 +379,9 @@ def cmd_update(args):
             e["status"] = "descricao_mudou"
             e["en_anterior"] = prev.get("en")
             revisar.append(name)
-        elif prev.get("status") and not prev.get("pt"):
+        elif prev.get("status"):
             e["status"] = prev["status"]
+            if "en_anterior" in prev: e["en_anterior"]=prev["en_anterior"]
         if prev is not None:
             used_old.add(id(prev))
         out.append(e)
@@ -375,9 +392,12 @@ def cmd_update(args):
     report = {
         "data": datetime.date.today().isoformat(),
         "total": len(out),
+        "autoria": dict(collections.Counter(e["autoria"] for e in out)),
+        "revisoes":cfg["_refs"], "cobertura":cfg["_audit"],
+        "arquivos_por_repositorio":dict(collections.Counter(l["o"]+"/"+l["r"] for l in locs)),
         "nomes_distintos": len({e["n"] for e in out}),
         "arquivos_skill": len(locs),
-        "por_repositorio": dict(collections.Counter(f"{e['loc'][0]['o']}/{e['loc'][0]['r']}" for e in out)),
+        "por_repositorio": dict(collections.Counter(repo for e in out for repo in {l["o"]+"/"+l["r"] for l in e["loc"]})),
         "novos": novos,
         "descricao_mudou": revisar,
         "removidos": removidos,
@@ -385,7 +405,7 @@ def cmd_update(args):
         "sem_area": [e["n"] for e in out if not e["a"]],
     }
     json.dump(report, open(REPORT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in report.items()}, ensure_ascii=False, indent=1))
+    print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in report.items() if k not in ("cobertura","revisoes")}, ensure_ascii=False, indent=1))
     if novos or revisar or removidos:
         print("\nPendências em data/report.json. Rode 'python3 scripts/catalog.py check' para ver os detalhes.")
 
@@ -393,6 +413,8 @@ def cmd_update(args):
 def cmd_check(args):
     data = load_json(DATA, [])
     pend = [e for e in data if not e.get("pt") or not e.get("a") or e.get("status")]
+    if not data:
+        sys.exit("Catálogo ausente ou vazio.")
     if not pend:
         print("Nada pendente.")
         return
@@ -412,7 +434,9 @@ def cmd_check(args):
 
 def cmd_build(args):
     data = load_json(DATA, [])
-    missing = [e["n"] for e in data if not e.get("pt") or not e.get("a")]
+    missing = [e["n"] for e in data if not e.get("pt") or not e.get("a") or e.get("status")]
+    if not data:
+        sys.exit("Catálogo vazio.")
     if missing and not args.allow_missing:
         sys.exit("Faltam resumo ou área em: " + ", ".join(missing) + "\nPreencha em data/skills.json ou use --allow-missing.")
     pub = []
@@ -425,7 +449,7 @@ def cmd_build(args):
         pub.append(e)
     tpl = open(TEMPLATE, encoding="utf-8").read()
     payload = json.dumps(pub, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    html = tpl.replace("__DATA__", payload).replace("__DATE__", datetime.date.today().strftime("%d/%m/%Y"))
+    html = tpl.replace("__DATA__", payload).replace("__DATE__", datetime.date.fromisoformat(load_json(REPORT)["data"]).strftime("%d/%m/%Y"))
     open(OUTPUT, "w", encoding="utf-8").write(html)
     print(f"index.html gerado com {len(pub)} skills.")
 

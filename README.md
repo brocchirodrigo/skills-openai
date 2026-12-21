@@ -1,4 +1,4 @@
-# Skills oficiais da OpenAI
+# Skills para Codex e ChatGPT
 
 Catálogo pesquisável, em português, das skills para Codex e ChatGPT publicadas nos repositórios oficiais do GitHub.
 
@@ -10,26 +10,25 @@ Cada skill aparece com um resumo em português, a área de uso, o link para a pa
 
 ## O que tem no catálogo
 
-O levantamento de 21/12/2026 reuniu 266 arquivos em **248 skills** com 242 nomes distintos. Consulte [o relatório](data/report.json) para os números da última atualização.
+O levantamento de 21/12/2026 reuniu 742 arquivos em **703 skills** com 685 nomes distintos em 15 repositórios. Consulte [o relatório](data/report.json) para os números da última atualização.
 
 ## Como usar a página
 
 1. **Busque** por nome, descrição, área, plugin ou conector.
-2. **Filtre** por área, repositório, autoria (só OpenAI ou OpenAI com parceiro), conectores e se a skill roda comandos no terminal.
-3. **Use no Codex.** Abra “Como instalar”. Para plugins, o botão copia o comando de terminal codex plugin add. Para skills individuais, copia uma instrução para o chat do Codex. No ChatGPT, consulte o diretório de plugins da sua conta. A disponibilidade varia por produto e plano.
+2. **Filtre** por área, repositório, autoria, conectores e se a skill roda comandos no terminal.
+3. **Copie para o chat.** O botão copia uma solicitação para o Codex desktop ou ChatGPT. Em “Como usar e instalar”, os comandos de terminal ficam separados das instruções de chat. A disponibilidade varia conforme conta e produto.
 4. **Monte uma seleção:** marque várias skills com "Acrescentar seleção". A seleção fica salva no navegador e o botão "Copiar pedido para o Codex" gera um texto que pede ao Codex para baixar cada skill em `~/.agents/skills/<nome>/`, sem instalar conectores nem pacotes sem perguntar antes.
-5. **Confira antes de instalar:** cada skill tem os blocos "O que instala e executa", "Como instalar" e "Descrição original (inglês)".
+5. **Confira antes de instalar:** cada skill tem os blocos "O que instala e executa", "Como usar e instalar" e "Descrição original (inglês)".
 
 A página é um único arquivo HTML estático. Não chama nenhuma API, não usa rastreamento e só carrega a fonte do Google Fonts.
 
 ## Quem entra no catálogo
 
-1. O catálogo inclui as pastas .curated e .system de openai/skills. A curadoria institucional não significa autoria exclusiva de cada arquivo.
-2. Nos plugins de openai/plugins, vale primeiro o autor do marketplace e depois o do manifesto .codex-plugin/plugin.json. O nome OpenAI ou um e-mail de autoria terminado em @openai.com identifica a organização. Entram parcerias declaradas. Projetos só de terceiros ficam de fora.
-3. Na falta de autor, vale o proprietário do marketplace oficial para plugins locais fora de pastas de terceiros. Plugins externos exigem autoria institucional explícita. Plugins locais com autoria declarada também entram fora do marketplace, sem comando de instalação.
-4. A busca usa a pasta distribuída de skills dos plugins e exclui exemplos de teste em fixtures. Nome e descrição idênticos formam uma só entrada, que mantém os links de todas as origens.
-5. Novas fontes oficiais devem ser declaradas em config/sources.json. O filtro de comandos considera scripts e blocos de terminal. Conectores incluem apps e servidores MCP declarados no plugin. A detecção é heurística e não garante a execução de um comando ou a necessidade de um conector.
-
+1. A coleta inclui os dois manifestos de openai/plugins, as pastas de plugins referenciadas em repositórios externos, os marketplaces adicionais e os pacotes diretos de [config/sources.json](config/sources.json). A coleção openai/skills é legada. Exemplos de teste, outras plataformas e materiais não distribuídos como skills ficam fora da varredura. O catálogo não representa toda a oferta privada ou personalizada do ChatGPT.
+2. Autoria segue, em ordem, o nome em SKILL.md, no marketplace e no manifesto do plugin. Endereço de e-mail, desenvolvedor, nome da pasta e proprietário do repositório não determinam o autor.
+3. As categorias são OpenAI, OpenAI + parceiro (declaração conjunta explícita), Parceiros (autores externos, equipes e comunidade) e Não identificada. Uma origem sem autor pode aproveitar a declaração de outra cópia idêntica. Declarações conflitantes ficam sem classificação. O autor informado pela fonte aparece no catálogo.
+4. Nome e descrição idênticos geram uma entrada com todas as origens. O relatório registra revisões, arquivos, plugins sem skills, quantidades por origem e totais deduplicados. Uma entrada pode pertencer a mais de um repositório.
+5. Antes de publicar uma nova fonte, confira o manifesto, a pasta de distribuição, o autor e as instruções de instalação. No GitHub, pesquise por arquivos marketplace.json em .agents/plugins e por SKILL.md na organização openai. A descoberta de repositórios ainda não cadastrados exige revisão manual.
 
 ## Como atualizar
 
@@ -38,6 +37,7 @@ Requisitos: Python 3.9 ou mais novo e git. Não há dependências externas.
 ```bash
 python3 scripts/catalog.py update   # clona os repositórios em .cache/ e atualiza data/skills.json e data/report.json
 python3 scripts/catalog.py check    # lista skills novas, descrições alteradas e resumos ou áreas faltando
+python3 -B scripts/test_catalog.py  # compara a coleta com as árvores Git em cache
 python3 scripts/catalog.py build    # gera o index.html a partir de src/template.html e data/skills.json
 ```
 

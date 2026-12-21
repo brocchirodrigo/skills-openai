@@ -1,11 +1,10 @@
 {
   "marketplaces": [
     "openai/skills",
-    "openai/plugins"
-  ],
-  "third_party_dirs": [
-    "external_plugins",
-    "partner-built"
+    "openai/plugins",
+    "openai/community-plugins",
+    "openai/mcp-extensions",
+    "openai/snap-o"
   ],
   "package_noise": [
     "npx: uvx",
@@ -18,5 +17,32 @@
     "npm: git",
     "npm: clone",
     "conda: conda-forge"
-  ]
+  ],
+  "manifests": [
+    "marketplace.json",
+    "api_marketplace.json"
+  ],
+  "direct": {
+    "openai/codex-security": [
+      "plugins/codex-security",
+      "sdk/typescript/docs",
+      "sdk/typescript/bin"
+    ],
+    "openai/traces.gl": [
+      "plugins/tracevis-webmcp",
+      "skills"
+    ],
+    "openai/tunnel-client": [
+      "plugins/tunnel-mcp"
+    ],
+    "openai/openai-codemod": [
+      "."
+    ],
+    "openai/openai-cli": [
+      "skills"
+    ],
+    "openai/php2shell-checker": [
+      "skills"
+    ]
+  }
 }

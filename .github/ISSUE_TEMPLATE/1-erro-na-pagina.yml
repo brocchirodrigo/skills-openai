@@ -12,7 +12,7 @@ body:
     attributes:
       label: O que aconteceu
       description: Descreva o erro e o que você esperava que acontecesse.
-      placeholder: Ao clicar em "Usar no Codex" na skill X, o texto copiado veio vazio.
+      placeholder: Ao clicar em "Copiar para o chat" na skill X, o texto copiado veio vazio.
     validations:
       required: true
   - type: textarea

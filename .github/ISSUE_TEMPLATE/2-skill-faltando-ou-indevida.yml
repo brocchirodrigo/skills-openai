@@ -1,19 +1,19 @@
 name: Skill faltando ou incluída por engano
-description: Uma skill da OpenAI que não aparece no catálogo, ou uma que aparece mas não deveria.
+description: Uma skill de uma fonte cadastrada que não aparece no catálogo, ou uma que aparece mas não deveria.
 title: "[Catálogo] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Só entram no catálogo skills com autoria declarada da OpenAI, sozinha ou em parceria. Plugins só de parceiros e pastas de terceiros (`external_plugins`, `partner-built`) ficam de fora. As regras completas estão no [README](https://github.com/brocchirodrigo/skills-openai#quem-entra-no-catálogo).
+        O catálogo inclui OpenAI, parceiros e origens sem autor identificado. As regras completas estão no [README](https://github.com/brocchirodrigo/skills-openai#quem-entra-no-catálogo).
   - type: dropdown
     id: tipo
     attributes:
       label: Tipo de problema
       options:
-        - Skill da OpenAI que não aparece no catálogo
-        - Skill que aparece mas não é de autoria da OpenAI
+        - Skill de uma fonte cadastrada que não aparece no catálogo
+        - Skill com autoria incorreta ou fora do escopo
         - Skill que já saiu do repositório de origem
         - Skill que aparece duplicada
     validations:

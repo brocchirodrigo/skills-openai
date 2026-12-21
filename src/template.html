@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Catálogo pesquisável das skills oficiais da OpenAI, com resumo em português, filtros por área, autoria, conectores e comandos, e o comando de instalação de cada uma.">
+<meta name="description" content="Catálogo pesquisável das skills para Codex e ChatGPT, com resumo em português, filtros por área, autoria, conectores e comandos, e o comando de instalação de cada uma.">
 <meta name="author" content="Rodrigo Brocchi">
 <meta name="color-scheme" content="dark">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:inherit}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Skills oficiais da OpenAI</title>
+<title>Skills para Codex e ChatGPT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 <style>
@@ -104,14 +104,15 @@ footer a,.lede a{color:var(--accent)}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media(min-width:641px) and (max-width:960px){.controls{grid-template-columns:repeat(6,minmax(0,1fr))}.controls select{grid-column:span 2}.controls #area,.controls #repo{grid-column:span 3}}
+.install .row{margin:6px 0 14px}.install .row pre{white-space:pre-wrap;overflow-wrap:anywhere}.tag,.body p{overflow-wrap:anywhere}.body{min-width:0}.controls select{width:100%}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <div class="eyebrow">Catálogo · github.com/openai</div>
-  <h1>Skills oficiais da <span class="grad">OpenAI</span></h1>
+  <h1>Skills para <span class="grad">Codex e ChatGPT</span></h1>
   <p class="byline">Por Rodrigo Brocchi</p>
-  <p class="lede">Skills para Codex e ChatGPT publicadas em openai/skills e nos plugins com autoria da OpenAI, sozinha ou em parceria. Os resumos em português foram feitos a partir da descrição original de cada skill, que você pode abrir em cada item. A disponibilidade de plugins varia por conta e produto.</p>
+  <p class="lede">Explore skills da OpenAI e de parceiros nos catálogos públicos do Codex. Filtre pela autoria declarada e veja o que cada plugin inclui. Use “Copiar para o chat” no Codex desktop ou no ChatGPT. Os comandos de terminal aparecem separadamente. A disponibilidade depende da conta e do ambiente.</p>
   <div class="stats" id="stats"></div>
   <div class="selection" id="selection" aria-live="polite"></div>
 </div></header>
@@ -120,7 +121,7 @@ footer a,.lede a{color:var(--accent)}
     <input id="q" type="search" placeholder="Buscar por nome ou descrição" aria-label="Buscar skills">
     <select id="area" aria-label="Filtrar por área"><option value="">Todas as áreas</option></select>
     <select id="repo" aria-label="Filtrar por repositório"><option value="">Todos os repositórios</option></select>
-    <select id="autor" aria-label="Filtrar por autoria"><option value="">Toda autoria</option><option value="a">Só OpenAI</option><option value="p">OpenAI + parceiro</option></select>
+    <select id="autor" aria-label="Filtrar por autoria"><option value="">Toda autoria</option></select>
     <select id="pkg" aria-label="Filtrar por conectores de terceiros"><option value="">Conectores: todas</option><option value="s">Instala conectores</option><option value="n">Sem conectores</option></select>
     <select id="cmd" aria-label="Filtrar por execução de comandos"><option value="">Comandos: todas</option><option value="s">Roda comandos ou scripts</option><option value="n">Não roda comandos</option></select>
   </div>
@@ -129,8 +130,8 @@ footer a,.lede a{color:var(--accent)}
 <main class="wrap" id="list"></main>
 <footer class="wrap">
   <p>Catálogo organizado por Rodrigo Brocchi.</p>
-  <p>Levantamento de __DATE__ nos repositórios openai/skills e openai/plugins. Skills com o mesmo nome e a mesma descrição aparecem uma vez, com todos os links de origem.</p>
-<p>O catálogo inclui as coleções .curated e .system e considera o nome ou e-mail institucional no campo de autoria dos plugins. A distribuição pela OpenAI não implica autoria exclusiva. A detecção de comandos e pacotes é indicativa. Os conectores são do plugin e podem não ser usados por todas as skills.</p>
+  <p>Levantamento de __DATE__ nos marketplaces públicos do Codex, nos pacotes externos referenciados, nos projetos da OpenAI listados no GitHub e na coleção legada openai/skills. Uma entrada por nome e descrição, com os links de todas as origens. O diretório do ChatGPT pode oferecer outras opções.</p>
+<p>A autoria vem da própria skill ou do autor declarado no marketplace ou plugin. E-mail, distribuição e repositório não comprovam autoria. “Parceiros” inclui autores externos e mantenedores. A coautoria exige uma declaração conjunta. Os conectores pertencem ao plugin. Os indicadores de scripts e comandos são estimativas com base nos arquivos e exemplos encontrados.</p>
 <p>Projeto independente. <a href="https://github.com/brocchirodrigo/skills-openai" target="_blank" rel="noopener">Código, critérios e contribuições no GitHub</a>.</p>
 </footer>
 <script>
@@ -138,12 +139,19 @@ const DATA = __DATA__;
 const REPO_LABEL = {}; DATA.forEach(d=>d.loc.forEach(l=>REPO_LABEL[l.r]=l.o+"/"+l.r));
 const $ = s => document.querySelector(s);
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-DATA.forEach(d => { d._s = norm([d.n,d.pt,d.en,d.a,...d.loc.map(l=>l.r+" "+l.p)].join(" ")); d._r = new Set(d.loc.map(l=>l.r)); d._p = d.loc.some(l=>l.co); d._k = d.con.length>0; d._s += " " + norm(d.con.map(x=>x.k).join(" ")); d._c = d.cmd.length>0 || d.sh; });
+DATA.forEach(d => { d._s = norm([d.n,d.pt,d.en,d.a,...d.loc.map(l=>[l.o,l.r,l.p,l.au,l.developer,l.markets.join(" ")].join(" "))].join(" ")); d._r = new Set(d.loc.map(l=>l.r));  d._k = d.con.length>0; d._s += " " + norm(d.con.map(x=>x.k).join(" ")); d._c = d.cmd.length>0 || d.sh; });
 { const nk = DATA.filter(d=>d._k).length, nc = DATA.filter(d=>d._c).length;
   $("#pkg").options[1].text = `Com conectores (${nk})`; $("#pkg").options[2].text = `Sem conectores (${DATA.length-nk})`;
-  $("#cmd").options[1].text = `Roda comandos (${nc})`; $("#cmd").options[2].text = `Não roda comandos (${DATA.length-nc})`; }
-const nP = DATA.filter(d=>d._p).length;
-$("#autor").options[1].text = `Só OpenAI (${DATA.length-nP})`; $("#autor").options[2].text = `OpenAI + parceiro (${nP})`;
+  $("#cmd").options[1].text = `Com comandos (${nc})`; $("#cmd").options[2].text = `Sem indícios (${DATA.length-nc})`; }
+const labels={openai:"OpenAI",joint:"OpenAI + parceiro",partner:"Parceiros",unknown:"Não identificada"};
+for(const [k,label] of Object.entries(labels)){
+  const total=DATA.filter(d=>d.autoria===k).length;
+  $("#autor").add(new Option(label+" ("+total+")",k));
+}
+function credit(d){
+  const authors=[...new Set(d.loc.map(l=>l.au).filter(Boolean))];
+  return labels[d.autoria]+(authors.length && authors.join(", ")!==labels[d.autoria]?" · "+authors.join(", "):"");
+}
 const areas = [...new Set(DATA.map(d=>d.a))].sort((a,b)=>a.localeCompare(b,"pt"));
 const byArea = a => DATA.filter(d=>d.a===a).length;
 areas.forEach(a => $("#area").insertAdjacentHTML("beforeend", `<option value="${a}">${a} (${byArea(a)})</option>`));
@@ -152,21 +160,45 @@ const names = new Set(DATA.map(d=>d.n)).size;
 $("#stats").innerHTML = [[DATA.length,"skills"],[names,"nomes diferentes"],[areas.length,"áreas"],[Object.keys(REPO_LABEL).length,"repositórios"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function locHTML(l){
-  const url = `https://github.com/${l.o}/${l.r}/tree/main/${l.path}`;
-  const label = (l.p===l.r) ? REPO_LABEL[l.r] : `${REPO_LABEL[l.r]} › ${l.p}`;
-  return `<a class="loc" href="${url}" target="_blank" rel="noopener" title="${esc(label)}">${esc(label)}</a>`;
+  const url = `https://github.com/${l.o}/${l.r}/tree/${l.branch}/${l.path}`;
+  const label = REPO_LABEL[l.r]+" › "+l.p+(l.r==="skills"?" · legado":"");
+  return `<a class="loc" href="${url}" target="_blank" rel="noopener" title="${esc(label+' · '+(l.au||'Autoria não identificada'))}">${esc(label)}</a>`;
 }
-function installCmd(d){
-  const l = d.loc.find(x=>x.p===".system") || d.loc.find(x=>x.p===".curated") || d.loc.find(x=>x.m) || d.loc[0];
-  if (l.p===".system") return {plugin:l.p,cmd:"$"+d.n,info:"Skill de sistema. Confira a lista em /skills e use o nome abaixo no chat do Codex com o seu pedido."};
-  if (l.p===".curated") return {plugin:l.p,cmd:"$skill-installer install "+d.n,info:"Cole esta instrução no chat do Codex. Após a instalação, reinicie o Codex."};
-  if (!l.m) return {plugin:l.p,none:true,cmd:""};
-  return {plugin:l.p,cmd:"codex plugin add "+l.p+"@"+l.m,info:"No terminal com o marketplace "+l.m+" configurado, instale o plugin "+l.p+" inteiro. No ChatGPT, procure o plugin no diretório e confira se está disponível para sua conta."};
+function preferred(d){
+  const pool=d.loc.filter(l=>!$("#repo").value||l.r===$("#repo").value);
+  return pool.find(l=>l.markets.includes("openai-curated"))||pool.find(l=>l.m)||pool.find(l=>l.p===".system")||pool[0]||d.loc[0];
 }
-function ghUrl(l){ return `https://github.com/${l.o}/${l.r}/tree/main/${l.path}`; }
+function chatRequest(d,l){
+  let target=l.m?" do plugin "+l.p:"";
+  return "Quero usar a skill "+d.n+target+". Confira se ela está disponível nesta conversa. Se estiver, explique como começar e pergunte qual tarefa desejo realizar. Caso contrário, indique como localizar ou instalar a skill no meu ambiente. Não instale nem conecte serviços sem minha autorização. Fonte: "+ghUrl(l);
+}
+function how(d){
+  const l=preferred(d);
+  let info="No ChatGPT, procure o plugin em Plugins e confira as permissões. No Codex desktop, abra Plugins ou cole o pedido no chat.";
+  if(!l.m) info="Esta pasta não aparece como plugin instalável no marketplace. Confira os arquivos de origem e a disponibilidade no seu ambiente.";
+  if(l.r==="skills") info="O repositório openai/skills está descontinuado. Confira primeiro a disponibilidade no Codex. O ChatGPT não instala automaticamente skills locais do Codex.";
+  if(l.m && !l.m.startsWith("openai-")) info="No Codex desktop, use Adicionar marketplace com a origem "+l.mr+". Para usar o terminal, adicione o marketplace uma vez antes de instalar o plugin. A presença neste repositório não garante a publicação no diretório do ChatGPT.";
+  if(l.m==="openai-api-curated") info="Esta origem consta no marketplace de acesso por API. A disponibilidade no ChatGPT ou no Codex com login ChatGPT não é garantida.";
+  const block=(label,text,id)=>`<p><strong>${esc(label)}</strong></p><div class="row"><pre class="${id}">${esc(text)}</pre><button class="btn" type="button" data-act="copy">Copiar</button></div>`;
+  let out=block("ChatGPT ou Codex desktop",chatRequest(d,l),"chat");
+  if(l.p===".curated") out+=block("Chat do Codex com skill-installer · reinicie após instalar","$skill-installer install "+ghUrl(l),"installer");
+  if(l.p===".system") out+=block("Chat do Codex · se já estiver disponível","$"+d.n,"system");
+  const matches=d.loc.filter(x=>x.m&&(!$("#repo").value||x.r===$("#repo").value));
+  for(const item of matches){
+    if(!/^[a-zA-Z0-9_.-]+$/.test(item.p))continue;
+    for(const m of item.markets){
+      if(!/^[a-zA-Z0-9_.-]+$/.test(m))continue;
+      const standard=m==="openai-curated"||m==="openai-api-curated";
+      if(!standard)out+=block("Terminal · adicionar marketplace se necessário","codex plugin marketplace add "+item.mr,"market");
+      out+=block("Terminal · "+(standard?(m==="openai-api-curated"?"login por API":"login ChatGPT"):m)+" · instala o plugin inteiro","codex plugin add "+item.p+"@"+m,"terminal");
+    }
+  }
+  return `<details class="howto"><summary>Como usar e instalar</summary><div class="install"><p>${esc(info)}</p>${out}</div></details>`;
+}
+function ghUrl(l){ return `https://github.com/${l.o}/${l.r}/tree/${l.branch}/${l.path}`; }
 function copyText(btn, text, pre){
   const label = btn.dataset.label || "Copiar";
-  const done = () => { btn.textContent = label==="Copiar" ? "Copiado" : "Copiado"; setTimeout(() => { btn.textContent = label; }, 2200); };
+  const done = () => { btn.textContent = "Copiado"; setTimeout(() => { btn.textContent = label; }, 2200); };
   const fallback = () => { const dt = pre.closest("details"); if (dt) dt.open = true; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selecionado, use Cmd+C"; };
   try { navigator.clipboard.writeText(text).then(done, fallback); } catch(e){ fallback(); }
 }
@@ -176,14 +208,17 @@ DATA.forEach(d => { d._id = d.n + "|" + d.loc[0].r + "/" + d.loc[0].path; d._lab
 const BY_ID = Object.fromEntries(DATA.map(d => [d._id, d]));
 let SEL = new Set();
 let ONLY_SEL = false;
-try { const raw = JSON.parse(localStorage.getItem(SEL_KEY) || "[]"); if (Array.isArray(raw)) SEL = new Set(raw.filter(id => BY_ID[id])); } catch(e){}
+try { const raw = JSON.parse(localStorage.getItem(SEL_KEY) || "[]"); if(Array.isArray(raw)){
+ const ids=new Map(DATA.flatMap(d=>d.loc.map(l=>[d.n+"|"+l.r+"/"+l.path,d._id])));
+ SEL=new Set(raw.map(k=>ids.get(k)).filter(Boolean));
+} } catch(e){}
 function saveSel(){ try { localStorage.setItem(SEL_KEY, JSON.stringify([...SEL])); } catch(e){} }
 function selText(){ return [...SEL].map(id => BY_ID[id]._label).join(", "); }
 function folderName(d){ const dupSel = [...SEL].filter(id => BY_ID[id].n === d.n).length > 1; return dupSel ? `${d.n}-${(d.loc[0].p==="-" ? d.loc[0].r : d.loc[0].p.split("/").pop())}` : d.n; }
 function buildPrompt(){
   const items = [...SEL].map(id => BY_ID[id]);
   const lines = [];
-  lines.push("Instale as skills abaixo no meu Codex como skills pessoais, cada uma em ~/.agents/skills/<pasta>/. Todas são oficiais da OpenAI e estão em repositórios públicos do GitHub.");
+  lines.push("Instale as skills abaixo no meu Codex como skills pessoais, cada uma em ~/.agents/skills/<pasta>/. As origens incluem parceiros e pacotes legados. Confira cada fonte e mostre as permissões antes de instalar.");
   lines.push("");
   lines.push("Para cada skill:");
   lines.push("1. Baixe só a pasta indicada do repositório (por exemplo com git clone --depth 1 --filter=blob:none --sparse e git sparse-checkout), sem clonar o repositório inteiro quando der. Reaproveite o mesmo clone para skills do mesmo repositório.");
@@ -197,14 +232,14 @@ function buildPrompt(){
   lines.push("");
   lines.push("Skills:");
   items.forEach((d, i) => {
-    const ic=installCmd(d), l=d.loc.find(x=>x.p===ic.plugin)||d.loc[0];
+    const l=preferred(d);
     lines.push(`${i+1}. ${d.n}`);
     lines.push(`   Repositório: https://github.com/${l.o}/${l.r}`);
     lines.push(`   Pasta no repositório: ${l.path}`);
     if(l.p===".system"){lines.push("   Recurso de sistema. Confira se está disponível e não reinstale.");return;}
     lines.push(`   Pasta de destino: ~/.agents/skills/${folderName(d)}/`);
-    if (ic.none) lines.push("   Plugin: não publicado em marketplace, instale só pela pasta.");
-    else lines.push(`   Instrução alternativa, se precisar: ${ic.cmd.split("\n").join(" e depois ")}`);
+    if (!l.m) lines.push("   Sem marketplace. Verifique a compatibilidade antes de instalar.");
+    else lines.push(`   Instrução alternativa, se precisar: ${"codex plugin add "+l.p+"@"+l.m}`);
     const notes = [];
     if ((d.dep||[]).includes("plugin_root")) notes.push("usa arquivos do plugin (${CODEX_PLUGIN_ROOT}), então provavelmente vai precisar do plugin inteiro");
     if ((d.dep||[]).includes("parent_path")) notes.push("referencia arquivos fora da pasta da skill, traga junto");
@@ -214,13 +249,13 @@ function buildPrompt(){
   return lines.join("\n");
 }
 function csv(){
- const rows=[["Skill","Área","Origem","Plugin","Resumo","GitHub"],...[...SEL].map(k=>{const d=BY_ID[k];return [d.n,d.a,d.loc[0].r,d.loc[0].p,d.pt,ghUrl(d.loc[0])]})]
+ const rows=[["Skill","Área","Autoria","Origem","Plugin","Resumo","GitHub"],...[...SEL].map(k=>{const d=BY_ID[k];return [d.n,d.a,credit(d),preferred(d).r,preferred(d).p,d.pt,ghUrl(preferred(d))]})]
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(v=>'"'+v.replaceAll('"','""')+'"').join(';')).join('\r\n')],{type:"text/csv;charset=utf-8"}));a.download="minhas-skills.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 function renderSel(){
   const box = $("#selection");
   if (!SEL.size){ box.innerHTML = `<div class="sel-head"><span class="sel-title">Seleção</span></div><p class="sel-empty">Nenhuma skill selecionada. Use o botão "Acrescentar seleção" abaixo do nome de cada skill.</p>`; return; }
-  box.innerHTML = `<div class="sel-head"><span class="sel-title">Seleção (${SEL.size})</span><button type="button" class="btn btn-primary" data-act="sel-prompt">Copiar pedido para o Codex</button><button type="button" class="btn" data-act="sel-only" aria-pressed="${ONLY_SEL}">${ONLY_SEL ? "Mostrar todas" : "Filtrar selecionadas"}</button><button type="button" class="btn" data-act="sel-copy">Copiar lista</button><button type="button" class="btn" data-act="csv">Exportar CSV</button><button type="button" class="btn" data-act="sel-clear">Limpar seleção</button></div><p class="sel-list" id="sel-list">${esc(selText())}</p><details class="howto"><summary>Ver o pedido completo</summary><div class="install"><p>Cole no Codex. Ele baixa cada skill direto do GitHub e instala como skill pessoal em ~/.agents/skills, sem depender de marketplace.</p><pre id="sel-prompt" style="white-space:pre-wrap">${esc(buildPrompt())}</pre></div></details>`;
+  box.innerHTML = `<div class="sel-head"><span class="sel-title">Seleção (${SEL.size})</span><button type="button" class="btn btn-primary" data-act="sel-prompt">Copiar pedido para o Codex</button><button type="button" class="btn" data-act="sel-only" aria-pressed="${ONLY_SEL}">${ONLY_SEL ? "Mostrar todas" : "Filtrar selecionadas"}</button><button type="button" class="btn" data-act="sel-copy">Copiar lista</button><button type="button" class="btn" data-act="csv">Exportar CSV</button><button type="button" class="btn" data-act="sel-clear">Limpar seleção</button></div><p class="sel-list" id="sel-list">${esc(selText())}</p><details class="howto"><summary>Ver o pedido completo</summary><div class="install"><p>Cole no chat do Codex desktop. Revise as origens e as permissões antes de instalar.</p><pre id="sel-prompt" style="white-space:pre-wrap">${esc(buildPrompt())}</pre></div></details>`;
 }
 function syncSelButtons(id){
   document.querySelectorAll(`.name[data-sel-id="${CSS.escape(id)}"]`).forEach(n => {
@@ -269,19 +304,19 @@ document.addEventListener("click", ev => {
     const sel = () => { const r = document.createRange(); r.selectNodeContents(t); const s = getSelection(); s.removeAllRanges(); s.addRange(r); show("Selecionado, use Cmd+C"); };
     try { navigator.clipboard.writeText(t.dataset.name).then(() => show("Nome copiado"), sel); } catch(e){ sel(); }
   } else if (t.dataset.act==="copy"){
-    const pre = card.querySelector(".install pre"); copyText(t, pre.textContent, pre);
+    const pre = t.closest(".row")?.querySelector("pre") || card.querySelector(".install pre.chat"); copyText(t, pre.textContent, pre);
   }
 });
 function render(){
   const q = norm($("#q").value.trim()), a = $("#area").value, r = $("#repo").value, au = $("#autor").value, pk = $("#pkg").value, cm = $("#cmd").value;
   const terms = q.split(/\s+/).filter(Boolean);
-  const hits = DATA.filter(d => (!a||d.a===a) && (!r||d._r.has(r)) && (!au||(au==="p")===d._p) && (!pk||(pk==="s")===d._k) && (!cm||(cm==="s")===d._c) && (!ONLY_SEL||SEL.has(d._id)) && terms.every(t=>d._s.includes(t)));
+  const hits = DATA.filter(d => (!a||d.a===a) && (!r||d._r.has(r)) && (!au||d.autoria===au) && (!pk||(pk==="s")===d._k) && (!cm||(cm==="s")===d._c) && (!ONLY_SEL||SEL.has(d._id)) && terms.every(t=>d._s.includes(t)));
   const filtered = q||a||r||au||pk||cm||ONLY_SEL;
   const active = [];
   if (q) active.push(`busca "${esc($("#q").value.trim())}"`);
   if (a) active.push(`área ${esc(a)}`);
   if (r) active.push(`repositório ${esc(REPO_LABEL[r])}`);
-  if (au) active.push(au==="p" ? "OpenAI + parceiro" : "só OpenAI");
+  if (au) active.push(labels[au]);
   if (pk) active.push(pk==="s" ? "instala conectores" : "sem conectores");
   if (cm) active.push(cm==="s" ? "roda comandos" : "sem comandos");
   if (ONLY_SEL) active.push("só selecionadas");
@@ -297,23 +332,20 @@ function render(){
         <div class="name" data-sel-id="${esc(d._id)}"><button type="button" class="name-copy" data-act="name" data-name="${esc(d.n)}" title="Clique para copiar o nome">${esc(d.n)}</button><span class="name-ok" aria-live="polite"></span><button type="button" class="sel-btn" data-act="sel" data-id="${esc(d._id)}" aria-pressed="${SEL.has(d._id)}">${SEL.has(d._id) ? "Remover da seleção" : "Acrescentar seleção"}</button></div>
         <div class="body">
           <p>${esc(d.pt)}</p>
-          <div class="meta">${d.loc.map(locHTML).join("")}${d._p?`<span class="flag">coautoria: ${esc(d.loc.find(l=>l.co).au)}</span>`:""}${d._k?`<span class="tag">${d.con.length} conectores</span>`:""}${d._c?`<span class="tag">roda comandos</span>`:""}</div>
-          ${(d._k||d._c||d.pkg.length) ? `<details class="evid"><summary>O que instala e executa</summary>${d._k?`<h4>Conectores que o plugin adiciona ao ser instalado</h4><ul>${d.con.map(x=>`<li>${esc(x.k)}${x.h?` <span>(${esc(x.h)})</span>`:""}</li>`).join("")}</ul>`:""}${d.pkg.length?`<h4>Pacotes de software citados nas instruções</h4><ul>${d.pkg.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${d.cmd.length?`<h4>Scripts que acompanham a skill</h4><ul>${d.cmd.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${d.sh?`<h4>Comandos de terminal</h4><ul><li>As instruções da skill trazem blocos de comandos de terminal (bash/shell).</li></ul>`:""}</details>` : ""}
+          <div class="meta">${d.loc.map(locHTML).join("")}<span class="tag" title="${esc(d.loc.map(l=>l.p+' · '+(l.au||'Sem autoria')+' '+(l.credit||'')).join(' | '))}">${esc(credit(d))}</span>${d._k?`<span class="tag">${d.con.length} ${d.con.length===1?"conector":"conectores"}</span>`:""}${d._c?`<span class="tag">scripts ou comandos</span>`:""}</div>
+          ${(d._k||d._c||d.pkg.length) ? `<details class="evid"><summary>O que instala e executa</summary>${d._k?`<h4>Conectores declarados nos plugins de origem</h4><ul>${d.con.map(x=>`<li>${esc(x.k)}${x.h?` <span>(${esc(x.h)})</span>`:""}</li>`).join("")}</ul>`:""}${d.pkg.length?`<h4>Pacotes de software citados nas instruções</h4><ul>${d.pkg.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${d.cmd.length?`<h4>Scripts que acompanham a skill</h4><ul>${d.cmd.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${d.sh?`<h4>Comandos de terminal</h4><ul><li>As instruções da skill trazem blocos de comandos de terminal (bash/shell).</li></ul>`:""}</details>` : ""}
           <div class="actions">
-            <a class="btn" href="${ghUrl(d.loc[0])}" target="_blank" rel="noopener">Abrir no navegador</a>
-            ${installCmd(d).none ? "" : `<button class="btn btn-primary" type="button" data-act="copy" data-label="Usar no Codex">Usar no Codex</button>`}
+            <a class="btn" href="${ghUrl(preferred(d))}" target="_blank" rel="noopener">Abrir no GitHub</a>
+            <button class="btn btn-primary" type="button" data-act="copy" data-label="Copiar para o chat">Copiar para o chat</button>
           </div>
-          ${installCmd(d).none ? `<details class="howto"><summary>Como instalar</summary><div class="install"><p>O plugin ${esc(installCmd(d).plugin)} não está publicado em nenhum marketplace, então não dá para instalar. Para usar como modelo, abra no navegador e copie os arquivos.</p></div></details>` : `<details class="howto"><summary>Como instalar</summary><div class="install">
-            <p>${esc(installCmd(d).info)}</p>
-            <div class="row"><pre>${esc(installCmd(d).cmd)}</pre><button class="btn" type="button" data-act="copy">Copiar</button></div>
-          </div></details>`}
+          ${how(d)}
           <details><summary>Descrição original (inglês)</summary><p>${esc(d.en)}</p></details>
         </div>
       </article>`).join("")}
     </section>`).join("");
 }
 function save(){}
-try{ localStorage.removeItem("f"); }catch(e){}
+
 ["#q","#area","#repo","#autor","#pkg","#cmd"].forEach(s => { $(s).value = ""; });
 ["#q","#area","#repo","#autor","#pkg","#cmd"].forEach(s => $(s).addEventListener("input", () => { save(); render(); }));
 render();
